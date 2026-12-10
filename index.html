@@ -542,17 +542,17 @@
       padding: 0;
     }
 
-    /* 타이틀 뒤에만 아주 옅게 깔리는 필름 베일 — 사진은 살리고 글자만 또렷하게 */
+    /* 글자 뒤에는 사진을 죽이지 않는 아주 옅은 그늘만 (사각 테두리가 보이지 않게) */
     .poster-title::before {
       content: "";
       position: absolute;
-      left: -10%;
-      right: -10%;
-      top: -16%;
-      bottom: -16%;
+      left: -30%;
+      right: -30%;
+      top: -60%;
+      bottom: -60%;
       z-index: -1;
       pointer-events: none;
-      background: radial-gradient(ellipse at 50% 46%, rgba(9, 11, 6, 0.46) 0%, rgba(9, 11, 6, 0.22) 50%, rgba(9, 11, 6, 0) 78%);
+      background: radial-gradient(closest-side at 50% 50%, rgba(9, 11, 6, 0.30) 0%, rgba(9, 11, 6, 0.16) 62%, rgba(9, 11, 6, 0) 100%);
     }
 
     /* 무드 1 · Save the Date (IMG_8444) */
