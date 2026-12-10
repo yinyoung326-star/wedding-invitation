@@ -27,14 +27,15 @@
       /* 필름 한 롤을 스캔한 듯한 고운 입자(다른 배율) 한 겹 더 */
       --grain-img2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g2)'/%3E%3C/svg%3E");
       /* 필름 베이스의 은은한 얼룩 (현상이 고르지 않은 아날로그 질감) */
-      --mottle-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23m)' opacity='0.62'/%3E%3C/svg%3E");
+      --mottle-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23m)' opacity='0.95'/%3E%3C/svg%3E");
     }
 
     /* ── 필름 색감 테마 ── */
     html[data-theme="cream"] {
       --bg: #F4EFE6;
-      --surface: #FBF6ED;
-      --surface-soft: #EDE4D6;
+      /* 카드 위로도 필름 베이스가 비치도록 살짝 비운 종이색 */
+      --surface: rgba(252, 247, 238, 0.64);
+      --surface-soft: rgba(237, 228, 214, 0.9);
       --ink: #1C1917;
       --ink-muted: #5B5149;
       --ink-faint: #8E8276;
@@ -44,7 +45,7 @@
       --line: rgba(28, 25, 23, 0.16);
       --line-soft: rgba(28, 25, 23, 0.085);
       --shadow: 0 14px 34px rgba(28, 25, 23, 0.07);
-      --grain: 0.075;
+      --grain: 0.115;
       --grain-blend: multiply;
       --film-vignette: 1;
     }
@@ -160,9 +161,9 @@
       z-index: 39;
       pointer-events: none;
       background:
-        radial-gradient(126% 82% at 50% 38%, rgba(96, 68, 40, 0) 44%, rgba(96, 68, 40, 0.10) 74%, rgba(68, 44, 22, 0.20) 100%),
-        radial-gradient(52% 26% at 84% 2%, rgba(255, 205, 140, 0.15), rgba(255, 205, 140, 0) 72%),
-        radial-gradient(40% 22% at 6% 96%, rgba(120, 86, 52, 0.10), rgba(120, 86, 52, 0) 70%);
+        radial-gradient(126% 82% at 50% 38%, rgba(96, 68, 40, 0) 42%, rgba(96, 68, 40, 0.13) 72%, rgba(68, 44, 22, 0.26) 100%),
+        radial-gradient(52% 26% at 84% 2%, rgba(255, 200, 132, 0.2), rgba(255, 200, 132, 0) 72%),
+        radial-gradient(42% 24% at 4% 97%, rgba(120, 86, 52, 0.14), rgba(120, 86, 52, 0) 70%);
       mix-blend-mode: multiply;
       opacity: var(--film-vignette, 1);
     }
@@ -184,9 +185,13 @@
       max-width: 440px;
       margin: 0 auto;
       background-color: var(--bg);
-      background-image: var(--mottle-img);
-      background-size: 320px 320px;
-      background-blend-mode: soft-light;
+      background-image:
+        var(--mottle-img),
+        radial-gradient(118% 46% at 50% 0%, rgba(255, 252, 244, 0.62) 0%, rgba(255, 252, 244, 0) 62%),
+        radial-gradient(104% 30% at 50% 100%, rgba(124, 94, 62, 0.16) 0%, rgba(124, 94, 62, 0) 70%),
+        linear-gradient(180deg, rgba(255, 248, 236, 0.35) 0%, rgba(255, 248, 236, 0) 14%);
+      background-size: 320px 320px, auto, auto, auto;
+      background-blend-mode: soft-light, normal, normal, normal;
       min-height: 100vh;
       box-shadow: var(--shadow);
       padding-bottom: calc(40px + env(safe-area-inset-bottom));
