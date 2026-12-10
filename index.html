@@ -6,7 +6,7 @@
   <title>민석 ♥ 인영 모바일 청첩장</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;600;700&family=Montserrat:wght@300;400;500&family=Nanum+Myeongjo:wght@400;700;800&family=Pinyon+Script&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;600;700&family=Italiana&family=Montserrat:wght@300;400;500&family=Nanum+Myeongjo:wght@400;700;800&family=Pinyon+Script&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
@@ -15,6 +15,7 @@
       --font-serif: "Gowun Batang", Georgia, serif;
       --font-display: "Gowun Batang", Georgia, serif;
       --font-poster: "Cormorant Garamond", "Gowun Batang", Georgia, serif;
+      --font-editorial: "Italiana", "Cormorant Garamond", Georgia, serif;
       --font-poster-ko: "Gowun Batang", "Nanum Myeongjo", Georgia, serif;
       --font-script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive;
       --font-caps: "Montserrat", "Pretendard", -apple-system, sans-serif;
@@ -555,29 +556,85 @@
       background: radial-gradient(closest-side at 50% 50%, rgba(9, 11, 6, 0.30) 0%, rgba(9, 11, 6, 0.16) 62%, rgba(9, 11, 6, 0) 100%);
     }
 
-    /* 무드 1 · Save the Date (IMG_8444) */
-    .p-save-title {
-      font-family: var(--font-poster);
-      font-size: clamp(30px, 9.4vw, 46px);
-      font-weight: 400;
-      line-height: 1.02;
-      letter-spacing: 0.055em;
-      text-indent: 0.055em;
-      text-transform: uppercase;
-      color: var(--poster-ink);
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.28);
+    /* ── 무드 1 · Save the Date · 에디토리얼 (IMG_8442) ── */
+    /* IMG_8442 처럼 사진 위아래를 비우고, 크레딧·빌링 없이 제목만 앉힌다 */
+    html[data-poster-mood="save"] .credit-bar,
+    html[data-poster-mood="save"] .billing {
+      display: none;
     }
 
-    .p-save-date {
-      margin-top: 17px;
+    /* 과한 갈색 틴트 없이, 초록 사진 결을 살리는 자연스러운 명암 */
+    html[data-poster-mood="save"] .poster-shade {
+      background:
+        linear-gradient(180deg,
+          rgba(14, 18, 13, 0.26) 0%,
+          rgba(14, 18, 13, 0.14) 8%,
+          rgba(14, 18, 13, 0.05) 16%,
+          rgba(12, 16, 12, 0.00) 26%,
+          rgba(11, 15, 11, 0.04) 38%,
+          rgba(9, 13, 9, 0.10) 50%,
+          rgba(8, 12, 8, 0.20) 62%,
+          rgba(7, 11, 7, 0.38) 74%,
+          rgba(6, 10, 6, 0.58) 86%,
+          rgba(5, 9, 5, 0.70) 100%);
+    }
+
+    html[data-poster-mood="save"] .poster-tone {
+      background:
+        radial-gradient(78% 46% at 50% 43%, rgba(6, 10, 7, 0.26) 0%, rgba(6, 10, 7, 0.12) 55%, rgba(6, 10, 7, 0) 100%),
+        radial-gradient(120% 74% at 50% 46%, transparent 52%, rgba(8, 12, 8, 0.26) 100%);
+    }
+
+    /* 제목 띠: 두 분 머리 위 진한 나무 구간(대략 38%~56%) */
+    html[data-poster-mood="save"] .poster-title {
+      top: 34.5%;
+      height: 22%;
+      left: 16px;
+      right: 16px;
+    }
+
+    html[data-poster-mood="save"] .poster-title::before {
+      background: radial-gradient(closest-side at 50% 46%, rgba(7, 11, 7, 0.26) 0%, rgba(7, 11, 7, 0.12) 58%, rgba(7, 11, 7, 0) 100%);
+    }
+
+    .p-save {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 세로로 길쭉하고 획 대비 큰 얇은 아르데코 세리프 (IMG_8442) */
+    .p-save-title {
+      font-family: var(--font-editorial);
+      font-size: clamp(44px, 14.8vw, 72px);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      text-indent: 0.01em;
+      text-transform: uppercase;
+      color: #FAF7F0;
+      transform: scaleY(1.12);
+      transform-origin: 50% 50%;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.16);
+    }
+
+    .p-save-title span {
+      display: block;
+    }
+
+    .p-save-body {
+      margin-top: 12px;
       font-family: var(--font-caps);
-      font-size: clamp(11px, 3.2vw, 14px);
+      font-size: clamp(7.2px, 1.86vw, 8.6px);
       font-weight: 300;
-      letter-spacing: 0.36em;
-      text-indent: 0.36em;
-      color: var(--poster-ink);
-      opacity: 1;
-      text-shadow: 0 1px 7px rgba(0, 0, 0, 0.62), 0 0 20px rgba(0, 0, 0, 0.45);
+      line-height: 1.5;
+      letter-spacing: 0.012em;
+      color: rgba(250, 247, 240, 0.93);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.62), 0 0 16px rgba(0, 0, 0, 0.38);
+    }
+
+    .p-save-body span {
+      display: block;
     }
 
     /* 무드 2 · The Apple of Someone's Eye (IMG_8442) */
@@ -1482,9 +1539,12 @@
 
     const TITLES = {
       save: '<div class="p-save">'
-        + '<div class="p-save-title">Save the Date</div>'
-        + '<div class="p-save-date">13.02.2027</div>'
-        + '<div class="p-ko">김민석 · 양인영</div>'
+        + '<div class="p-save-title"><span>Save the</span><span>Date</span></div>'
+        + '<div class="p-save-body">'
+        + '<span>Two hands, one long walk — Kim Minseok &amp; Yang Inyoung are getting married.</span>'
+        + '<span>February 13, 2027 · Saturday 11:00 AM at The Convention Yeongdeungpo.</span>'
+        + '<span>With you around, every moment is a special occasion. Please save the date.</span>'
+        + '</div>'
         + '</div>',
       apple: '<div class="p-apple">'
         + "<div class=\"p-apple-main\">The Apple of<br/>Someone's Eye</div>"
