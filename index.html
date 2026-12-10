@@ -424,7 +424,7 @@
     .poster {
       position: relative;
       padding: 0;
-      height: clamp(600px, 92svh, 900px);
+      height: clamp(580px, 86svh, 820px);
       overflow: hidden;
       isolation: isolate;
       background:
@@ -459,16 +459,24 @@
       position: absolute;
       inset: 0;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      padding-bottom: 4%;
-      opacity: 0.5;
+      transform: translateY(-4%);
+      opacity: 0.24;
     }
 
     .poster-art svg {
-      width: 118%;
-      max-width: 520px;
+      width: 76%;
+      max-width: 330px;
       height: auto;
+    }
+
+    .poster-media:not(.has-photo)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(18, 12, 9, 0.58) 0%, rgba(18, 12, 9, 0) 30%, rgba(14, 10, 8, 0.34) 68%, rgba(10, 7, 6, 0.86) 100%);
     }
 
     .poster-tone {
