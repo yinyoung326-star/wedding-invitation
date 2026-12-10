@@ -1,9 +1,13 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-font="gowunbatang">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>민석 ♥ 인영 모바일 청첩장</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;600;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
       --bg: #FAF7F2;
@@ -20,6 +24,32 @@
       --font-serif: "Hahmlet", Georgia, serif;
       --font-display: "Bodoni Moda", "Hahmlet", Georgia, serif;
       --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    }
+
+    /* ── 직접 꾸미기 → 글꼴 : 고른 글꼴이 제목·본문·시 구절에 적용됩니다 ── */
+    html[data-font="gowunbatang"] {
+      --font-serif: "Gowun Batang", "Nanum Myeongjo", Georgia, serif;
+      --font-display: "Bodoni Moda", "Gowun Batang", Georgia, serif;
+    }
+
+    html[data-font="nanummyeongjo"] {
+      --font-serif: "Nanum Myeongjo", "Gowun Batang", Georgia, serif;
+      --font-display: "Bodoni Moda", "Nanum Myeongjo", Georgia, serif;
+    }
+
+    html[data-font="hahmlet"] {
+      --font-serif: "Hahmlet", "Nanum Myeongjo", Georgia, serif;
+      --font-display: "Bodoni Moda", "Hahmlet", Georgia, serif;
+    }
+
+    html[data-font="pretendard"] {
+      --font-serif: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      --font-display: "Pretendard", "Bodoni Moda", sans-serif;
+    }
+
+    html[data-font="gowundodum"] {
+      --font-serif: "Gowun Dodum", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      --font-display: "Gowun Dodum", "Bodoni Moda", sans-serif;
     }
 
     html[data-theme="ivory"] {
@@ -81,6 +111,18 @@
       box-shadow: var(--shadow);
       padding-bottom: calc(88px + env(safe-area-inset-bottom));
       position: relative;
+    }
+
+    /* 청첩장 내용(제목·본문·시 구절)은 고른 글꼴로, 버튼·입력창은 읽기 편한 고딕으로 */
+    .page-wrap section {
+      font-family: var(--font-serif);
+    }
+
+    .page-wrap section .btn-outline,
+    .page-wrap section .btn-primary,
+    .page-wrap section .acc-btn,
+    .page-wrap section .upload-label {
+      font-family: var(--font-sans);
     }
 
     /* Top Edit Bar */
@@ -145,6 +187,83 @@
       font-size: 14px;
       font-weight: 700;
       color: var(--accent);
+    }
+
+    .panel-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin: 0 0 7px;
+    }
+
+    .panel-label small {
+      font-weight: 500;
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+
+    .font-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .font-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 4px 7px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      line-height: 1.3;
+    }
+
+    .font-chip .fc-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .font-chip .fc-sample {
+      font-size: 10.5px;
+      color: var(--ink-faint);
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+
+    .font-chip[data-font="gowunbatang"] .fc-name {
+      font-family: "Gowun Batang", Georgia, serif;
+    }
+
+    .font-chip[data-font="nanummyeongjo"] .fc-name {
+      font-family: "Nanum Myeongjo", "Gowun Batang", Georgia, serif;
+    }
+
+    .font-chip[data-font="hahmlet"] .fc-name {
+      font-family: "Hahmlet", "Nanum Myeongjo", Georgia, serif;
+    }
+
+    .font-chip[data-font="pretendard"] .fc-name {
+      font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+    }
+
+    .font-chip[data-font="gowundodum"] .fc-name {
+      font-family: "Gowun Dodum", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    }
+
+    .font-chip.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+      background: var(--accent-soft);
     }
 
     .theme-row {
@@ -677,6 +796,16 @@
 
     <div class="edit-panel" id="editPanel">
       <h3>청첩장 내용 수정 (자동 저장)</h3>
+      <div class="panel-label">글꼴 <small>눌러서 바로 미리 보기</small></div>
+      <div class="font-grid">
+        <button type="button" class="font-chip active" data-font="gowunbatang"><span class="fc-name">고운바탕</span><span class="fc-sample">가나다 Aa</span></button>
+        <button type="button" class="font-chip" data-font="nanummyeongjo"><span class="fc-name">나눔명조</span><span class="fc-sample">가나다 Aa</span></button>
+        <button type="button" class="font-chip" data-font="hahmlet"><span class="fc-name">함렛</span><span class="fc-sample">가나다 Aa</span></button>
+        <button type="button" class="font-chip" data-font="pretendard"><span class="fc-name">프리텐다드</span><span class="fc-sample">가나다 Aa</span></button>
+        <button type="button" class="font-chip" data-font="gowundodum"><span class="fc-name">고운돋움</span><span class="fc-sample">가나다 Aa</span></button>
+      </div>
+
+      <div class="panel-label">색상 테마</div>
       <div class="theme-row">
         <button type="button" class="theme-chip active" data-theme="burgundy"><span class="dot" style="background:#6B2432"></span>버건디</button>
         <button type="button" class="theme-chip" data-theme="ivory"><span class="dot" style="background:#8D7B68"></span>클래식</button>
@@ -847,6 +976,7 @@
 
   <script>
     const KEYS = {
+      font: "inv_font",
       theme: "inv_theme",
       greeting: "inv_greeting",
       groomParents: "inv_groom_parents",
@@ -858,6 +988,7 @@
     };
 
     const DEFAULTS = {
+      font: "gowunbatang",
       theme: "burgundy",
       greeting: "서로의 하루에 조용히 닻을 내리고,\n이제 한 배를 타고 새로운 항해를 시작하려 합니다.\n\n귀한 걸음으로 축복해 주시면\n더없는 기쁨으로 간직하겠습니다.",
       groomParents: "신랑 측 혼주 성함",
@@ -878,10 +1009,20 @@
       setTimeout(() => t.classList.remove("show"), 2000);
     }
 
+    const FONT_CHOICES = ["gowunbatang", "nanummyeongjo", "hahmlet", "pretendard", "gowundodum"];
+
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       document.querySelectorAll(".theme-chip").forEach((el) => {
         el.classList.toggle("active", el.dataset.theme === theme);
+      });
+    }
+
+    function applyFont(font) {
+      const picked = FONT_CHOICES.includes(font) ? font : DEFAULTS.font;
+      document.documentElement.setAttribute("data-font", picked);
+      document.querySelectorAll(".font-chip").forEach((el) => {
+        el.classList.toggle("active", el.dataset.font === picked);
       });
     }
 
@@ -1050,6 +1191,7 @@
     }
 
     function syncViews() {
+      applyFont(getVal(KEYS.font, DEFAULTS.font));
       applyTheme(getVal(KEYS.theme, DEFAULTS.theme));
       document.getElementById("viewGreeting").textContent = getVal(KEYS.greeting, DEFAULTS.greeting);
       document.getElementById("viewGroomParents").textContent = getVal(KEYS.groomParents, DEFAULTS.groomParents);
@@ -1071,6 +1213,14 @@
       const open = panel.classList.toggle("open");
       btn.classList.toggle("active", open);
       btn.textContent = open ? "✓ 완료" : "✏️ 직접 꾸미기";
+    });
+
+    document.querySelectorAll(".font-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        localStorage.setItem(KEYS.font, btn.dataset.font);
+        applyFont(btn.dataset.font);
+        showToast(btn.querySelector(".fc-name").textContent + " 글꼴로 바뀌었어요");
+      });
     });
 
     document.querySelectorAll(".theme-chip").forEach((btn) => {
