@@ -446,7 +446,7 @@
       object-position: 50% 50%;
       display: block;
       /* 살짝 빈티지한 필름 색감: 채도를 낮추고 따뜻하게, 대비는 살짝 */
-      filter: saturate(0.80) contrast(1.08) brightness(0.95) sepia(0.22);
+      filter: saturate(0.88) contrast(1.05) brightness(0.97) sepia(0.30);
     }
 
     /* 사진 위 필름 톤: 위·아래는 은은하게 가라앉히고, 두 분이 있는 가운데는 밝게 살립니다 */
@@ -456,13 +456,17 @@
       inset: 0;
       background:
         linear-gradient(180deg,
-          rgba(38, 21, 11, 0.56) 0%,
-          rgba(38, 21, 11, 0.38) 12%,
-          rgba(38, 21, 11, 0.13) 28%,
-          rgba(38, 21, 11, 0.02) 42%,
-          rgba(38, 21, 11, 0.04) 70%,
-          rgba(30, 16, 8, 0.46) 90%,
-          rgba(18, 10, 5, 0.84) 100%);
+          rgba(40, 22, 11, 0.58) 0%,
+          rgba(40, 22, 11, 0.45) 8%,
+          rgba(40, 22, 11, 0.30) 18%,
+          rgba(40, 22, 11, 0.15) 29%,
+          rgba(40, 22, 11, 0.05) 41%,
+          rgba(40, 22, 11, 0) 52%,
+          rgba(40, 22, 11, 0.03) 66%,
+          rgba(40, 22, 11, 0.12) 79%,
+          rgba(34, 18, 9, 0.38) 88%,
+          rgba(24, 13, 6, 0.72) 95%,
+          rgba(16, 9, 5, 0.88) 100%);
     }
 
     .poster-art {
@@ -567,7 +571,7 @@
     /* 타이틀은 사진 위쪽 벽 여백(상단 약 35%) 안에만 머물도록 고정합니다 */
     .poster-title {
       position: absolute;
-      top: 9.4%;
+      top: 8.8%;
       left: 20px;
       right: 20px;
       margin: 0;
@@ -600,7 +604,7 @@
 
     .p-script {
       font-family: var(--font-script);
-      font-size: clamp(30px, 9.4vw, 46px);
+      font-size: clamp(32px, 10vw, 48px);
       line-height: 0.92;
       font-weight: 400;
       padding-bottom: 4px;
@@ -661,11 +665,11 @@
       bottom: 3.6%;
       font-family: var(--font-caps);
       font-weight: 300;
-      font-size: 7.5px;
+      font-size: 8px;
       letter-spacing: 0.13em;
-      line-height: 1.9;
+      line-height: 1.85;
       text-transform: uppercase;
-      opacity: 0.78;
+      opacity: 0.86;
       max-width: 340px;
       margin: 0 auto;
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
