@@ -1273,7 +1273,7 @@
     <div class="edit-panel" id="editPanel">
       <div class="panel-head">
         <h3>청첩장 꾸미기</h3>
-        <button type="button" class="panel-close" id="panelCloseBtn">✓ 완료</button>
+        <button type="button" class="panel-close" id="panelCloseBtn">완료</button>
       </div>
       <p class="panel-sub">바꾼 내용은 이 기기에 자동 저장돼요.</p>
 
@@ -1728,7 +1728,7 @@
     function setEditPanel(open) {
       editPanelEl.classList.toggle("open", open);
       editToggleBtn.classList.toggle("active", open);
-      editToggleBtn.textContent = open ? "✓ 완료" : "✏️ 직접 꾸미기";
+      editToggleBtn.textContent = open ? "완료" : "✏️ 직접 꾸미기";
     }
 
     editToggleBtn.addEventListener("click", () => {
