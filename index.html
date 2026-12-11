@@ -156,9 +156,26 @@
       color: var(--ink);
       font-family: var(--font-sans);
       line-height: 1.65;
-      overflow-x: hidden;
       /* 송명체처럼 굵기가 하나뿐인 글꼴에 가짜 볼드가 붙지 않게 */
       font-synthesis: none;
+    }
+
+    /* ══ iOS Safari · WKWebView 세로 스크롤 보호 ══
+       html·body에 overflow-x: hidden을 걸면 두 요소가 모두 스크롤 컨테이너로 굳어
+       iOS에서 세로 터치 스크롤이 통째로 막힌다. 가로 넘침은 clip으로만 잘라내고
+       세로 스크롤은 문서(html)에 그대로 맡긴다. */
+    html {
+      height: auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      position: static;
+      height: auto;
+      min-height: 100%;
+      overflow-x: clip;
+      overflow-y: visible;
     }
 
     /* 포스터부터 푸터까지 한 장의 필름처럼 이어지는 바탕 */
@@ -208,6 +225,8 @@
       box-shadow: var(--shadow);
       padding-bottom: calc(40px + env(safe-area-inset-bottom));
       position: relative;
+      /* html·body 대신 여기서 가로 넘침만 잘라낸다(세로 스크롤은 건드리지 않음) */
+      overflow-x: clip;
     }
 
     /* 청첩장 내용(제목·본문·시 구절)은 고른 글꼴로, 버튼·입력창은 읽기 편한 고딕으로 */
