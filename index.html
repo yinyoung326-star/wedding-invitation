@@ -967,7 +967,9 @@
     }
 
     /* ── 우측 상단의 작고 조용한 꾸미기 필 ── */
+    /* 보기 전용(하객용) 화면에서는 감춰 둔다 — ?edit=1 / #edit 일 때만 JS가 .editable을 붙인다 */
     .poster-edit {
+      display: none;
       position: absolute;
       top: calc(12px + env(safe-area-inset-top));
       right: 12px;
@@ -992,6 +994,11 @@
       background: rgba(247, 243, 234, 0.92);
       color: #1C1917;
       border-color: transparent;
+    }
+
+    .poster-edit.editable {
+      display: inline-flex;
+      align-items: center;
     }
 
     /* ── 편집 패널은 포스터 위로 올라오는 바텀 시트 ── */
@@ -2113,6 +2120,14 @@
     // Bind events
     const editToggleBtn = document.getElementById("editToggleBtn");
     const editPanelEl = document.getElementById("editPanel");
+
+    // 꾸미기 버튼은 보기 전용 화면에서 숨긴다. 주인용은 ?edit=1 / ?edit=true / #edit 로 연다.
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const editParam = params.get("edit");
+      const editMode = editParam === "1" || editParam === "true" || location.hash === "#edit";
+      if (editMode) editToggleBtn.classList.add("editable");
+    })();
 
     function setEditPanel(open) {
       editPanelEl.classList.toggle("open", open);
