@@ -1445,17 +1445,17 @@
         0 10px 24px rgba(74, 48, 24, 0.06);
     }
 
-    /* 필름 빛 번짐(라이트 리크) */
+    /* 필름 빛 번짐(라이트 리크) — 롤 위에서 은은하게 */
     .film-leak {
-      position: fixed;
-      inset: 0;
-      z-index: 38;
+      position: absolute;
+      inset: -1px 0;
+      z-index: 2;
       pointer-events: none;
       mix-blend-mode: screen;
       background:
-        radial-gradient(38% 15% at 104% -3%, rgba(255, 176, 84, 0.22), rgba(255, 176, 84, 0) 72%),
-        radial-gradient(24% 11% at -8% 38%, rgba(226, 148, 118, 0.16), rgba(226, 148, 118, 0) 74%),
-        radial-gradient(34% 15% at 66% 106%, rgba(255, 204, 138, 0.18), rgba(255, 204, 138, 0) 76%);
+        radial-gradient(300px 190px at 92% 40px, rgba(255, 178, 88, 0.30), rgba(255, 178, 88, 0) 72%),
+        radial-gradient(240px 150px at 2% 44%, rgba(228, 150, 120, 0.22), rgba(228, 150, 120, 0) 74%),
+        radial-gradient(280px 170px at 72% 97%, rgba(255, 206, 142, 0.24), rgba(255, 206, 142, 0) 76%);
     }
 
     /* 푸터의 필름 롤 정보 */
@@ -1473,7 +1473,6 @@
   </style>
 </head>
 <body>
-  <div class="film-leak" aria-hidden="true"></div>
   <div class="page-wrap">
     <!-- ══ 포스터 히어로 ══ -->
     <section class="poster">
@@ -1593,6 +1592,7 @@
     </div>
 
     <div class="film-roll">
+    <div class="film-leak" aria-hidden="true"></div>
     <div class="poster-meta">
       <div class="pm-date">2027 . 02 . 13</div>
       <p class="pm-sub">2027년 2월 13일 토요일 오전 11시<br/>더컨벤션 영등포 2층 다이너스티홀</p>
