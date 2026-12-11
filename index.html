@@ -22,6 +22,12 @@
       --font-caps: "Montserrat", "Pretendard", -apple-system, sans-serif;
       --font-num: "Bodoni Moda", "Cormorant Garamond", Georgia, serif;
       --poster-ink: #F6F0E5;
+      /* ── 35mm 필름 그레인 3겹 (입자 굵기·번짐이 다른 아날로그 할라이드) ── */
+      --grain-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.9' numOctaves='3' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.33 0.33 0.33 0 0.05 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 -0.06 0.33 0.33 0.33 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.1' intercept='-0.55'/%3E%3CfeFuncG type='linear' slope='2.1' intercept='-0.55'/%3E%3CfeFuncB type='linear' slope='2.1' intercept='-0.55'/%3E%3CfeFuncA type='gamma' amplitude='1' exponent='2.1' offset='0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='110' height='110' filter='url(%23n)'/%3E%3C/svg%3E");
+      --grain-mid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' seed='29' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.33 0.33 0.33 0 0.05 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 -0.06 0.33 0.33 0.33 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.3' intercept='-0.65'/%3E%3CfeFuncG type='linear' slope='2.3' intercept='-0.65'/%3E%3CfeFuncB type='linear' slope='2.3' intercept='-0.65'/%3E%3CfeFuncA type='gamma' amplitude='1' exponent='3.0' offset='0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+      --grain-coarse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.26' numOctaves='3' seed='41' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.33 0.33 0.33 0 0.05 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 -0.06 0.33 0.33 0.33 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.7' intercept='-0.85'/%3E%3CfeFuncG type='linear' slope='2.7' intercept='-0.85'/%3E%3CfeFuncB type='linear' slope='2.7' intercept='-0.85'/%3E%3CfeFuncA type='gamma' amplitude='1' exponent='3.6' offset='0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      /* ── 필름 베이스 가장자리 · 퍼포레이션 ── */
+      --film-edge-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='44'%3E%3Crect width='12' height='44' fill='%232A2018'/%3E%3Crect x='3' y='7' width='6' height='8' rx='1.7' fill='%23EADDC4' opacity='0.86'/%3E%3Crect x='3' y='29' width='6' height='8' rx='1.7' fill='%23EADDC4' opacity='0.86'/%3E%3C/svg%3E");
       --film-vignette: 0.55;
       --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.15 0.15 0.15 0 0.55 0.15 0.15 0.15 0 0.55 0.15 0.15 0.15 0 0.55 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
       /* 필름 한 롤을 스캔한 듯한 고운 입자(다른 배율) 한 겹 더 */
@@ -32,10 +38,10 @@
 
     /* ── 필름 색감 테마 ── */
     html[data-theme="cream"] {
-      --bg: #F4EFE6;
+      --bg: #EFE4D2;
       /* 카드 위로도 필름 베이스가 비치도록 살짝 비운 종이색 */
-      --surface: rgba(252, 247, 238, 0.64);
-      --surface-soft: rgba(237, 228, 214, 0.9);
+      --surface: rgba(251, 244, 231, 0.46);
+      --surface-soft: rgba(230, 217, 196, 0.86);
       --ink: #1C1917;
       --ink-muted: #5B5149;
       --ink-faint: #8E8276;
@@ -45,7 +51,7 @@
       --line: rgba(28, 25, 23, 0.16);
       --line-soft: rgba(28, 25, 23, 0.085);
       --shadow: 0 14px 34px rgba(28, 25, 23, 0.07);
-      --grain: 0.26;
+      --grain: 0.42;
       --grain-blend: multiply;
       --film-vignette: 1;
     }
@@ -63,7 +69,7 @@
       --line: rgba(244, 239, 230, 0.18);
       --line-soft: rgba(244, 239, 230, 0.085);
       --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-      --grain: 0.2;
+      --grain: 0.30;
       --grain-blend: screen;
     }
 
@@ -80,7 +86,7 @@
       --line: rgba(239, 234, 217, 0.18);
       --line-soft: rgba(239, 234, 217, 0.085);
       --shadow: 0 14px 34px rgba(0, 0, 0, 0.40);
-      --grain: 0.2;
+      --grain: 0.30;
       --grain-blend: screen;
     }
 
@@ -97,7 +103,7 @@
       --line: rgba(242, 231, 223, 0.18);
       --line-soft: rgba(242, 231, 223, 0.085);
       --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-      --grain: 0.2;
+      --grain: 0.30;
       --grain-blend: screen;
     }
 
@@ -163,9 +169,12 @@
       z-index: 39;
       pointer-events: none;
       background:
-        radial-gradient(126% 82% at 50% 38%, rgba(96, 68, 40, 0) 42%, rgba(96, 68, 40, 0.13) 72%, rgba(68, 44, 22, 0.26) 100%),
-        radial-gradient(52% 26% at 84% 2%, rgba(255, 200, 132, 0.2), rgba(255, 200, 132, 0) 72%),
-        radial-gradient(42% 24% at 4% 97%, rgba(120, 86, 52, 0.14), rgba(120, 86, 52, 0) 70%);
+        /* 가장자리로 갈수록 어두워지는 필름 비네트 */
+        radial-gradient(118% 74% at 50% 32%, rgba(96, 68, 40, 0) 34%, rgba(108, 74, 42, 0.15) 66%, rgba(72, 45, 21, 0.34) 100%),
+        /* 현상이 바랜 가장자리의 따뜻한 변색 */
+        linear-gradient(180deg, rgba(74, 48, 22, 0.10) 0%, rgba(74, 48, 22, 0) 14%, rgba(74, 48, 22, 0) 84%, rgba(60, 38, 18, 0.16) 100%),
+        radial-gradient(54% 24% at 86% 1%, rgba(255, 198, 128, 0.26), rgba(255, 198, 128, 0) 72%),
+        radial-gradient(44% 22% at 2% 98%, rgba(120, 86, 52, 0.20), rgba(120, 86, 52, 0) 70%);
       mix-blend-mode: multiply;
       opacity: var(--film-vignette, 1);
     }
@@ -177,8 +186,8 @@
       inset: 0;
       z-index: 40;
       pointer-events: none;
-      background-image: var(--grain-img), var(--grain-img2);
-      background-size: 180px 180px, 118px 118px;
+      background-image: var(--grain-coarse), var(--grain-mid), var(--grain-fine);
+      background-size: 300px 300px, 180px 180px, 110px 110px;
       opacity: var(--grain);
       mix-blend-mode: var(--grain-blend);
     }
@@ -189,11 +198,13 @@
       background-color: var(--bg);
       background-image:
         var(--mottle-img),
-        radial-gradient(118% 46% at 50% 0%, rgba(255, 252, 244, 0.62) 0%, rgba(255, 252, 244, 0) 62%),
-        radial-gradient(104% 30% at 50% 100%, rgba(124, 94, 62, 0.16) 0%, rgba(124, 94, 62, 0) 70%),
-        linear-gradient(180deg, rgba(255, 248, 236, 0.35) 0%, rgba(255, 248, 236, 0) 14%);
-      background-size: 320px 320px, auto, auto, auto;
-      background-blend-mode: soft-light, normal, normal, normal;
+        var(--grain-mid),
+        radial-gradient(118% 46% at 50% 0%, rgba(255, 252, 244, 0.58) 0%, rgba(255, 252, 244, 0) 62%),
+        radial-gradient(104% 30% at 50% 100%, rgba(124, 94, 62, 0.18) 0%, rgba(124, 94, 62, 0) 70%),
+        linear-gradient(180deg, rgba(255, 248, 236, 0.30) 0%, rgba(255, 248, 236, 0) 14%),
+        linear-gradient(180deg, rgba(255, 250, 238, 0.20) 0%, rgba(120, 86, 52, 0.05) 58%, rgba(92, 60, 28, 0.12) 100%);
+      background-size: 320px 320px, 180px 180px, auto, auto, auto, auto;
+      background-blend-mode: soft-light, multiply, normal, normal, normal, normal;
       min-height: 100vh;
       box-shadow: var(--shadow);
       padding-bottom: calc(40px + env(safe-area-inset-bottom));
@@ -700,14 +711,15 @@
     }
 
     .p-save-venue {
-      font-family: var(--font-poster-ko);
-      font-size: clamp(10.4px, 2.85vw, 12.2px);
+      font-family: var(--font-editorial);
+      font-size: clamp(9.4px, 2.5vw, 11px);
       font-weight: 400;
       line-height: 1.5;
-      letter-spacing: 0.3em;
-      text-indent: 0.3em;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      text-transform: uppercase;
       color: rgba(250, 247, 240, 0.97);
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.66), 0 0 18px rgba(0, 0, 0, 0.42);
+      text-shadow: 0 1px 9px rgba(0, 0, 0, 0.66), 0 0 18px rgba(0, 0, 0, 0.42);
     }
 
     /* 무드 2 · The Apple of Someone's Eye (IMG_8442) */
@@ -1357,9 +1369,110 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* ══════════════════════════════════════════════════════════
+       35mm 필름 롤 — 포스터 아래 본문 전체가 한 롤의 필름처럼
+       ══════════════════════════════════════════════════════════ */
+
+    /* 필름 베이스 가장자리(퍼포레이션) + 롤 전체의 노출 편차 */
+    .film-roll {
+      position: relative;
+      padding: 0 12px;
+      counter-reset: frame;
+      background-image:
+        radial-gradient(120% 30% at 50% 0%, rgba(255, 250, 238, 0.40) 0%, rgba(255, 250, 238, 0) 60%),
+        linear-gradient(180deg, rgba(255, 249, 236, 0.20) 0%, rgba(255, 249, 236, 0) 12%, rgba(126, 92, 56, 0.05) 55%, rgba(96, 64, 30, 0.11) 100%);
+    }
+
+    .film-roll::before,
+    .film-roll::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 12px;
+      background-color: #2A2018;
+      background-image: var(--film-edge-img);
+      background-size: 12px 44px;
+      background-repeat: repeat-y;
+      pointer-events: none;
+      z-index: 3;
+      box-shadow: inset 0 0 0 1px rgba(255, 226, 186, 0.09);
+    }
+
+    .film-roll::before {
+      left: 0;
+      box-shadow: inset 0 0 0 1px rgba(255, 226, 186, 0.09), inset -8px 0 10px -7px rgba(198, 118, 56, 0.45);
+    }
+
+    .film-roll::after {
+      right: 0;
+      box-shadow: inset 0 0 0 1px rgba(255, 226, 186, 0.09), inset 8px 0 10px -7px rgba(198, 118, 56, 0.45);
+    }
+
+    /* 섹션마다 롤의 프레임 번호를 아주 작게 (콘택트 시트) */
+    .film-roll section {
+      counter-increment: frame;
+      position: relative;
+    }
+
+    .film-roll section::after {
+      content: counter(frame, decimal-leading-zero) "A";
+      position: absolute;
+      right: 0;
+      bottom: 9px;
+      font-family: var(--font-caps);
+      font-size: 6.5px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    /* 카드는 흰 상자가 아니라 필름 위에 얹힌 인화지처럼 */
+    .family-card,
+    .cal-box,
+    .gallery-empty,
+    .acc-group {
+      border: 1px solid rgba(28, 25, 23, 0.13);
+      background-color: rgba(252, 246, 235, 0.42);
+      background-image: linear-gradient(180deg, rgba(255, 252, 245, 0.55) 0%, rgba(243, 231, 210, 0.22) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 1px 0 rgba(255, 255, 255, 0.25),
+        0 10px 24px rgba(74, 48, 24, 0.06);
+    }
+
+    /* 필름 빛 번짐(라이트 리크) */
+    .film-leak {
+      position: fixed;
+      inset: 0;
+      z-index: 38;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(38% 15% at 104% -3%, rgba(255, 176, 84, 0.22), rgba(255, 176, 84, 0) 72%),
+        radial-gradient(24% 11% at -8% 38%, rgba(226, 148, 118, 0.16), rgba(226, 148, 118, 0) 74%),
+        radial-gradient(34% 15% at 66% 106%, rgba(255, 204, 138, 0.18), rgba(255, 204, 138, 0) 76%);
+    }
+
+    /* 푸터의 필름 롤 정보 */
+    .fn-film {
+      margin-top: 9px;
+      font-family: var(--font-caps);
+      font-size: 7.5px;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-indent: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      opacity: 0.85;
+    }
   </style>
 </head>
 <body>
+  <div class="film-leak" aria-hidden="true"></div>
   <div class="page-wrap">
     <!-- ══ 포스터 히어로 ══ -->
     <section class="poster">
@@ -1478,9 +1591,10 @@
       </p>
     </div>
 
+    <div class="film-roll">
     <div class="poster-meta">
       <div class="pm-date">2027 . 02 . 13</div>
-      <p class="pm-sub">2027년 2월 13일 토요일 오전 11시<br/>더컨벤션 영등포 12층 다이너스티홀</p>
+      <p class="pm-sub">2027년 2월 13일 토요일 오전 11시<br/>더컨벤션 영등포 2층 다이너스티홀</p>
       <div class="dday-pill" id="ddayBadge">D-Day 계산 중</div>
     </div>
 
@@ -1529,7 +1643,7 @@
       <h2 class="sec-title">오시는 길</h2>
 
       <div class="venue-box">
-        <p class="venue-name">더컨벤션 영등포 12층 다이너스티홀</p>
+        <p class="venue-name">더컨벤션 영등포 2층 다이너스티홀</p>
         <p class="venue-addr" style="user-select:text;-webkit-user-select:text;">서울 영등포구 국회대로38길 2</p>
         <p style="font-size:11px;color:var(--ink-faint);margin:0;">주소를 길게 눌러 복사할 수 있어요</p>
       </div>
@@ -1580,6 +1694,8 @@
 
     <div class="footer-note">
       <div class="fn-caps">Minseok &amp; Inyoung · A Wedding Film · 2027.02.13</div>
+      <div class="fn-film">35mm · ISO 400 · 36 exp · Yeongdeungpo</div>
+    </div>
     </div>
   </div>
 
@@ -1621,7 +1737,7 @@
         + '<div class="p-save-body">'
         + '<span class="p-save-date">2027. 02. 13 · Saturday · 11:00 AM</span>'
         + '<span class="p-save-rule"></span>'
-        + '<span class="p-save-venue">더컨벤션 영등포</span>'
+        + '<span class="p-save-venue">THE CONVENTION YEONGDEUNGPO</span>'
         + '</div>'
         + '</div>',
       apple: '<div class="p-apple">'
@@ -1723,7 +1839,7 @@
         "DTSTART;TZID=Asia/Seoul:20270213T110000",
         "DTEND;TZID=Asia/Seoul:20270213T130000",
         "SUMMARY:김민석 ♥ 양인영 결혼식",
-        "LOCATION:더컨벤션 영등포 12층 다이너스티홀 (서울 영등포구 국회대로38길 2)",
+        "LOCATION:더컨벤션 영등포 2층 다이너스티홀 (서울 영등포구 국회대로38길 2)",
         "DESCRIPTION:2027년 2월 13일 토요일 오전 11시",
         "END:VEVENT",
         "END:VCALENDAR"
