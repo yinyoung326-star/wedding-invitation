@@ -38,10 +38,10 @@
 
     /* ── 필름 색감 테마 ── */
     html[data-theme="cream"] {
-      --bg: #EFE4D2;
+      --bg: #F2E8D7;
       /* 카드 위로도 필름 베이스가 비치도록 살짝 비운 종이색 */
       --surface: rgba(251, 244, 231, 0.46);
-      --surface-soft: rgba(230, 217, 196, 0.86);
+      --surface-soft: rgba(233, 221, 201, 0.86);
       --ink: #1C1917;
       --ink-muted: #5B5149;
       --ink-faint: #8E8276;
@@ -51,7 +51,7 @@
       --line: rgba(28, 25, 23, 0.16);
       --line-soft: rgba(28, 25, 23, 0.085);
       --shadow: 0 14px 34px rgba(28, 25, 23, 0.07);
-      --grain: 0.42;
+      --grain: 0.34;
       --grain-blend: multiply;
       --film-vignette: 1;
     }
@@ -170,11 +170,11 @@
       pointer-events: none;
       background:
         /* 가장자리로 갈수록 어두워지는 필름 비네트 */
-        radial-gradient(118% 74% at 50% 32%, rgba(96, 68, 40, 0) 34%, rgba(108, 74, 42, 0.15) 66%, rgba(72, 45, 21, 0.34) 100%),
+        radial-gradient(120% 76% at 50% 34%, rgba(96, 68, 40, 0) 40%, rgba(108, 74, 42, 0.10) 70%, rgba(72, 45, 21, 0.24) 100%),
         /* 현상이 바랜 가장자리의 따뜻한 변색 */
-        linear-gradient(180deg, rgba(74, 48, 22, 0.10) 0%, rgba(74, 48, 22, 0) 14%, rgba(74, 48, 22, 0) 84%, rgba(60, 38, 18, 0.16) 100%),
-        radial-gradient(54% 24% at 86% 1%, rgba(255, 198, 128, 0.26), rgba(255, 198, 128, 0) 72%),
-        radial-gradient(44% 22% at 2% 98%, rgba(120, 86, 52, 0.20), rgba(120, 86, 52, 0) 70%);
+        linear-gradient(180deg, rgba(74, 48, 22, 0.05) 0%, rgba(74, 48, 22, 0) 14%, rgba(74, 48, 22, 0) 86%, rgba(70, 44, 20, 0.09) 100%),
+        radial-gradient(54% 24% at 86% 1%, rgba(255, 198, 128, 0.20), rgba(255, 198, 128, 0) 72%),
+        radial-gradient(44% 22% at 2% 98%, rgba(120, 86, 52, 0.14), rgba(120, 86, 52, 0) 70%);
       mix-blend-mode: multiply;
       opacity: var(--film-vignette, 1);
     }
@@ -198,13 +198,12 @@
       background-color: var(--bg);
       background-image:
         var(--mottle-img),
-        var(--grain-mid),
         radial-gradient(118% 46% at 50% 0%, rgba(255, 252, 244, 0.58) 0%, rgba(255, 252, 244, 0) 62%),
         radial-gradient(104% 30% at 50% 100%, rgba(124, 94, 62, 0.18) 0%, rgba(124, 94, 62, 0) 70%),
         linear-gradient(180deg, rgba(255, 248, 236, 0.30) 0%, rgba(255, 248, 236, 0) 14%),
-        linear-gradient(180deg, rgba(255, 250, 238, 0.20) 0%, rgba(120, 86, 52, 0.05) 58%, rgba(92, 60, 28, 0.12) 100%);
-      background-size: 320px 320px, 180px 180px, auto, auto, auto, auto;
-      background-blend-mode: soft-light, multiply, normal, normal, normal, normal;
+        linear-gradient(180deg, rgba(255, 250, 238, 0.18) 0%, rgba(120, 86, 52, 0.04) 58%, rgba(92, 60, 28, 0.08) 100%);
+      background-size: 320px 320px, auto, auto, auto, auto;
+      background-blend-mode: soft-light, normal, normal, normal, normal;
       min-height: 100vh;
       box-shadow: var(--shadow);
       padding-bottom: calc(40px + env(safe-area-inset-bottom));
@@ -1345,7 +1344,8 @@
       letter-spacing: 0.24em;
       line-height: 2;
       text-transform: uppercase;
-      color: var(--ink-faint);
+      color: var(--ink-muted);
+      opacity: 0.85;
     }
 
     .toast {
@@ -1377,11 +1377,12 @@
     /* 필름 베이스 가장자리(퍼포레이션) + 롤 전체의 노출 편차 */
     .film-roll {
       position: relative;
-      padding: 0 12px;
+      padding: 0 12px calc(40px + env(safe-area-inset-bottom));
+      margin-bottom: calc(-40px - env(safe-area-inset-bottom));
       counter-reset: frame;
       background-image:
         radial-gradient(120% 30% at 50% 0%, rgba(255, 250, 238, 0.40) 0%, rgba(255, 250, 238, 0) 60%),
-        linear-gradient(180deg, rgba(255, 249, 236, 0.20) 0%, rgba(255, 249, 236, 0) 12%, rgba(126, 92, 56, 0.05) 55%, rgba(96, 64, 30, 0.11) 100%);
+        linear-gradient(180deg, rgba(255, 249, 236, 0.20) 0%, rgba(255, 249, 236, 0) 12%, rgba(126, 92, 56, 0.04) 55%, rgba(96, 64, 30, 0.07) 100%);
     }
 
     .film-roll::before,
