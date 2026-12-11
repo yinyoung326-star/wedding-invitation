@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-font="songmyung" data-theme="cream" data-poster-mood="save">
+<html lang="ko" data-wide data-font="notoserif" data-theme="olive" data-poster-mood="save">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -1646,23 +1646,23 @@
 
       <div class="panel-label">글꼴 <small>눌러서 바로 미리 보기</small></div>
       <div class="font-grid">
-        <button type="button" class="font-chip active" data-font="songmyung"><span class="fc-name">송명</span><span class="fc-sample">가나다 Aa</span></button>
+        <button type="button" class="font-chip" data-font="songmyung"><span class="fc-name">송명</span><span class="fc-sample">가나다 Aa</span></button>
         <button type="button" class="font-chip" data-font="gowunbatang"><span class="fc-name">고운바탕</span><span class="fc-sample">가나다 Aa</span></button>
         <button type="button" class="font-chip" data-font="nanummyeongjo"><span class="fc-name">나눔명조</span><span class="fc-sample">가나다 Aa</span></button>
         <button type="button" class="font-chip" data-font="hahmlet"><span class="fc-name">함렛</span><span class="fc-sample">가나다 Aa</span></button>
         <button type="button" class="font-chip" data-font="maruburi"><span class="fc-name">마루부리</span><span class="fc-sample">가나다 Aa</span></button>
         <button type="button" class="font-chip" data-font="ridibatang"><span class="fc-name">리디바탕</span><span class="fc-sample">가나다 Aa</span></button>
         <button type="button" class="font-chip" data-font="iropkebatang"><span class="fc-name">이롭게 바탕</span><span class="fc-sample">가나다 Aa</span></button>
-        <button type="button" class="font-chip" data-font="notoserif"><span class="fc-name">본명조</span><span class="fc-sample">가나다 Aa</span></button>
+        <button type="button" class="font-chip active" data-font="notoserif"><span class="fc-name">본명조</span><span class="fc-sample">가나다 Aa</span></button>
         <button type="button" class="font-chip" data-font="pretendard"><span class="fc-name">프리텐다드</span><span class="fc-sample">가나다 Aa</span></button>
         <button type="button" class="font-chip" data-font="gowundodum"><span class="fc-name">고운돋움</span><span class="fc-sample">가나다 Aa</span></button>
       </div>
 
       <div class="panel-label">포스터 색감 <small>필름 톤</small></div>
       <div class="theme-row">
-        <button type="button" class="theme-chip active" data-theme="cream"><span class="dot" style="background:#F4EFE6"></span>웜 크림</button>
+        <button type="button" class="theme-chip" data-theme="cream"><span class="dot" style="background:#F4EFE6"></span>웜 크림</button>
         <button type="button" class="theme-chip" data-theme="charcoal"><span class="dot" style="background:#1C1917"></span>딥 차콜</button>
-        <button type="button" class="theme-chip" data-theme="olive"><span class="dot" style="background:#232B24"></span>빈티지 올리브</button>
+        <button type="button" class="theme-chip active" data-theme="olive"><span class="dot" style="background:#232B24"></span>빈티지 올리브</button>
         <button type="button" class="theme-chip" data-theme="burgundy"><span class="dot" style="background:#5C222D"></span>와인 버건디</button>
       </div>
 
@@ -1834,9 +1834,10 @@
       galleryPhotos: "inv_gallery_photos"
     };
 
+    /* 하객용 기본 화면은 '본명조' 글꼴 + '빈티지 올리브' 색감으로 고정 */
     const DEFAULTS = {
-      font: "songmyung",
-      theme: "cream",
+      font: "notoserif",
+      theme: "olive",
       mood: "save",
       greeting: "서로의 하루에 조용히 닻을 내리고,\n이제 한 배를 타고 새로운 항해를 시작하려 합니다.\n\n귀한 걸음으로 축복해 주시면\n더없는 기쁨으로 간직하겠습니다.",
       groomParents: "김승기 · 이은호",
@@ -2101,8 +2102,10 @@
     }
 
     function syncViews() {
-      applyFont(getVal(KEYS.font, DEFAULTS.font));
-      applyTheme(getVal(KEYS.theme, DEFAULTS.theme));
+      /* 보기 전용(하객용) 화면은 코드에 심은 기본 조합(빈티지 올리브 · 본명조)으로 고정하고,
+         ?edit=1 로 연 주인용 화면에서만 이 기기에 저장된 선택을 따른다. */
+      applyFont(EDIT_MODE ? getVal(KEYS.font, DEFAULTS.font) : DEFAULTS.font);
+      applyTheme(EDIT_MODE ? getVal(KEYS.theme, DEFAULTS.theme) : DEFAULTS.theme);
       applyMood(getVal(KEYS.mood, DEFAULTS.mood));
       document.getElementById("viewGreeting").textContent = getVal(KEYS.greeting, DEFAULTS.greeting);
       document.getElementById("viewGroomParents").textContent = getVal(KEYS.groomParents, DEFAULTS.groomParents);
@@ -2122,12 +2125,12 @@
     const editPanelEl = document.getElementById("editPanel");
 
     // 꾸미기 버튼은 보기 전용 화면에서 숨긴다. 주인용은 ?edit=1 / ?edit=true / #edit 로 연다.
-    (function () {
+    const EDIT_MODE = (function () {
       const params = new URLSearchParams(location.search);
       const editParam = params.get("edit");
-      const editMode = editParam === "1" || editParam === "true" || location.hash === "#edit";
-      if (editMode) editToggleBtn.classList.add("editable");
+      return editParam === "1" || editParam === "true" || location.hash === "#edit";
     })();
+    if (EDIT_MODE) editToggleBtn.classList.add("editable");
 
     function setEditPanel(open) {
       editPanelEl.classList.toggle("open", open);
