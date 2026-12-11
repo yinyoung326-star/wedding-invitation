@@ -38,6 +38,7 @@
       --card-under: rgba(255, 255, 255, 0.25);
       --card-shadow: 0 10px 24px rgba(74, 48, 24, 0.06);
       --leak-opacity: 1;
+      --page-mottle-blend: soft-light;
       /* ── 35mm 필름 그레인 3겹 (입자 굵기·번짐이 다른 아날로그 할라이드) ── */
       --grain-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.9' numOctaves='3' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.33 0.33 0.33 0 0.05 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 -0.06 0.33 0.33 0.33 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.1' intercept='-0.55'/%3E%3CfeFuncG type='linear' slope='2.1' intercept='-0.55'/%3E%3CfeFuncB type='linear' slope='2.1' intercept='-0.55'/%3E%3CfeFuncA type='gamma' amplitude='1' exponent='2.1' offset='0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='110' height='110' filter='url(%23n)'/%3E%3C/svg%3E");
       --grain-mid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' seed='29' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.33 0.33 0.33 0 0.05 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 -0.06 0.33 0.33 0.33 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.3' intercept='-0.65'/%3E%3CfeFuncG type='linear' slope='2.3' intercept='-0.65'/%3E%3CfeFuncB type='linear' slope='2.3' intercept='-0.65'/%3E%3CfeFuncA type='gamma' amplitude='1' exponent='3.0' offset='0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -99,6 +100,7 @@
       --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
       --leak-opacity: 0.30;
       --film-vignette: 0.55;
+      --page-mottle-blend: multiply;
     }
 
     html[data-theme="olive"] {
@@ -129,6 +131,7 @@
       --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
       --leak-opacity: 0.30;
       --film-vignette: 0.55;
+      --page-mottle-blend: multiply;
     }
 
     html[data-theme="burgundy"] {
@@ -159,6 +162,7 @@
       --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
       --leak-opacity: 0.30;
       --film-vignette: 0.55;
+      --page-mottle-blend: multiply;
     }
 
     /* ── 직접 꾸미기 → 글꼴 : 고른 글꼴이 제목·본문·시 구절에 적용됩니다 ── */
@@ -298,7 +302,7 @@
         linear-gradient(180deg, var(--wash-sheen) 0%, transparent 14%),
         linear-gradient(180deg, var(--wash-tint) 0%, transparent 58%, var(--wash-deep) 100%);
       background-size: 320px 320px, auto, auto, auto, auto;
-      background-blend-mode: soft-light, normal, normal, normal, normal;
+      background-blend-mode: var(--page-mottle-blend, soft-light), normal, normal, normal, normal;
       min-height: 100vh;
       box-shadow: var(--shadow);
       padding-bottom: calc(40px + env(safe-area-inset-bottom));
