@@ -324,6 +324,11 @@
       margin-bottom: 18px;
     }
 
+    /* 3열 그리드 마지막 줄에 한 개만 남을 때 가운데로 */
+    .font-grid > .font-chip:last-child:nth-child(3n + 1) {
+      grid-column: 2;
+    }
+
     .font-chip {
       border: 1px solid var(--line-soft);
       background: var(--surface);
