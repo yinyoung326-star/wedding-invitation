@@ -6,9 +6,13 @@
   <title>민석 ♥ 인영 모바일 청첩장</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;600;700&family=Italiana&family=Montserrat:wght@300;400;500&family=Nanum+Myeongjo:wght@400;700;800&family=Pinyon+Script&family=Song+Myung&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@400;600;700&family=Italiana&family=Montserrat:wght@300;400;500&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@400;600;700&family=Pinyon+Script&family=Song+Myung&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
+    /* ── 세리프(명조·바탕) 한글 글꼴 추가분 — jsDelivr 웹폰트 ── */
+    @font-face { font-family: "Maru Buri"; src: url("https://cdn.jsdelivr.net/gh/fonts-archive/MaruBuri/MaruBuri-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "RIDI Batang"; src: url("https://cdn.jsdelivr.net/npm/@noonnu/ridibatang@0.0.1/RIDIBatang.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Iropke Batang"; src: url("https://cdn.jsdelivr.net/npm/@noonnu/iropke-batang@0.1.0/fonts/iropke-batang-400.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
     :root {
       --radius: 2px;
       --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -130,6 +134,30 @@
       --font-serif: "Hahmlet", "Nanum Myeongjo", Georgia, serif;
       --font-display: "Hahmlet", Georgia, serif;
       --font-quote: "Hahmlet", Georgia, serif;
+    }
+
+    html[data-font="maruburi"] {
+      --font-serif: "Maru Buri", "Song Myung", Georgia, serif;
+      --font-display: "Maru Buri", Georgia, serif;
+      --font-quote: "Maru Buri", Georgia, serif;
+    }
+
+    html[data-font="ridibatang"] {
+      --font-serif: "RIDI Batang", "Song Myung", Georgia, serif;
+      --font-display: "RIDI Batang", Georgia, serif;
+      --font-quote: "RIDI Batang", Georgia, serif;
+    }
+
+    html[data-font="iropkebatang"] {
+      --font-serif: "Iropke Batang", "Song Myung", Georgia, serif;
+      --font-display: "Iropke Batang", Georgia, serif;
+      --font-quote: "Iropke Batang", Georgia, serif;
+    }
+
+    html[data-font="notoserif"] {
+      --font-serif: "Noto Serif KR", "Song Myung", Georgia, serif;
+      --font-display: "Noto Serif KR", Georgia, serif;
+      --font-quote: "Noto Serif KR", Georgia, serif;
     }
 
     html[data-font="pretendard"] {
@@ -323,27 +351,53 @@
       letter-spacing: 0.02em;
     }
 
-    .font-chip[data-font="songmyung"] .fc-name {
+    .font-chip[data-font="songmyung"] .fc-name,
+    .font-chip[data-font="songmyung"] .fc-sample {
       font-family: "Song Myung", "Gowun Batang", Georgia, serif;
     }
 
-    .font-chip[data-font="gowunbatang"] .fc-name {
+    .font-chip[data-font="gowunbatang"] .fc-name,
+    .font-chip[data-font="gowunbatang"] .fc-sample {
       font-family: "Gowun Batang", Georgia, serif;
     }
 
-    .font-chip[data-font="nanummyeongjo"] .fc-name {
+    .font-chip[data-font="nanummyeongjo"] .fc-name,
+    .font-chip[data-font="nanummyeongjo"] .fc-sample {
       font-family: "Nanum Myeongjo", "Gowun Batang", Georgia, serif;
     }
 
-    .font-chip[data-font="hahmlet"] .fc-name {
+    .font-chip[data-font="hahmlet"] .fc-name,
+    .font-chip[data-font="hahmlet"] .fc-sample {
       font-family: "Hahmlet", "Nanum Myeongjo", Georgia, serif;
     }
 
-    .font-chip[data-font="pretendard"] .fc-name {
+    .font-chip[data-font="maruburi"] .fc-name,
+    .font-chip[data-font="maruburi"] .fc-sample {
+      font-family: "Maru Buri", "Song Myung", Georgia, serif;
+    }
+
+    .font-chip[data-font="ridibatang"] .fc-name,
+    .font-chip[data-font="ridibatang"] .fc-sample {
+      font-family: "RIDI Batang", "Song Myung", Georgia, serif;
+    }
+
+    .font-chip[data-font="iropkebatang"] .fc-name,
+    .font-chip[data-font="iropkebatang"] .fc-sample {
+      font-family: "Iropke Batang", "Song Myung", Georgia, serif;
+    }
+
+    .font-chip[data-font="notoserif"] .fc-name,
+    .font-chip[data-font="notoserif"] .fc-sample {
+      font-family: "Noto Serif KR", "Song Myung", Georgia, serif;
+    }
+
+    .font-chip[data-font="pretendard"] .fc-name,
+    .font-chip[data-font="pretendard"] .fc-sample {
       font-family: "Pretendard", -apple-system, sans-serif;
     }
 
-    .font-chip[data-font="gowundodum"] .fc-name {
+    .font-chip[data-font="gowundodum"] .fc-name,
+    .font-chip[data-font="gowundodum"] .fc-sample {
       font-family: "Gowun Dodum", "Pretendard", sans-serif;
     }
 
@@ -1555,6 +1609,10 @@
         <button type="button" class="font-chip" data-font="gowunbatang"><span class="fc-name">고운바탕</span><span class="fc-sample">가나다 Aa</span></button>
         <button type="button" class="font-chip" data-font="nanummyeongjo"><span class="fc-name">나눔명조</span><span class="fc-sample">가나다 Aa</span></button>
         <button type="button" class="font-chip" data-font="hahmlet"><span class="fc-name">함렛</span><span class="fc-sample">가나다 Aa</span></button>
+        <button type="button" class="font-chip" data-font="maruburi"><span class="fc-name">마루부리</span><span class="fc-sample">가나다 Aa</span></button>
+        <button type="button" class="font-chip" data-font="ridibatang"><span class="fc-name">리디바탕</span><span class="fc-sample">가나다 Aa</span></button>
+        <button type="button" class="font-chip" data-font="iropkebatang"><span class="fc-name">이롭게 바탕</span><span class="fc-sample">가나다 Aa</span></button>
+        <button type="button" class="font-chip" data-font="notoserif"><span class="fc-name">본명조</span><span class="fc-sample">가나다 Aa</span></button>
         <button type="button" class="font-chip" data-font="pretendard"><span class="fc-name">프리텐다드</span><span class="fc-sample">가나다 Aa</span></button>
         <button type="button" class="font-chip" data-font="gowundodum"><span class="fc-name">고운돋움</span><span class="fc-sample">가나다 Aa</span></button>
       </div>
@@ -1798,7 +1856,7 @@
     }
 
     function applyFont(font) {
-      const picked = ["songmyung", "gowunbatang", "nanummyeongjo", "hahmlet", "pretendard", "gowundodum"].includes(font)
+      const picked = ["songmyung", "gowunbatang", "nanummyeongjo", "hahmlet", "maruburi", "ridibatang", "iropkebatang", "notoserif", "pretendard", "gowundodum"].includes(font)
         ? font
         : DEFAULTS.font;
       document.documentElement.setAttribute("data-font", picked);
