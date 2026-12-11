@@ -26,12 +26,22 @@
       --font-caps: "Montserrat", "Pretendard", -apple-system, sans-serif;
       --font-num: "Bodoni Moda", "Cormorant Garamond", Georgia, serif;
       --poster-ink: #F6F0E5;
+      /* ── 필름 베이스 위에 얹히는 빛·그늘 : 테마마다 값이 바뀝니다 ── */
+      --wash-top: rgba(255, 252, 244, 0.58);
+      --wash-bottom: rgba(124, 94, 62, 0.18);
+      --wash-sheen: rgba(255, 248, 236, 0.30);
+      --wash-tint: rgba(255, 250, 238, 0.18);
+      --wash-deep: rgba(92, 60, 28, 0.08);
+      --card-sheen: linear-gradient(180deg, rgba(255, 252, 245, 0.55) 0%, rgba(243, 231, 210, 0.22) 100%);
+      --card-edge: rgba(28, 25, 23, 0.13);
+      --card-glow: rgba(255, 255, 255, 0.55);
+      --card-under: rgba(255, 255, 255, 0.25);
+      --card-shadow: 0 10px 24px rgba(74, 48, 24, 0.06);
+      --leak-opacity: 1;
       /* ── 35mm 필름 그레인 3겹 (입자 굵기·번짐이 다른 아날로그 할라이드) ── */
       --grain-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.9' numOctaves='3' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.33 0.33 0.33 0 0.05 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 -0.06 0.33 0.33 0.33 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.1' intercept='-0.55'/%3E%3CfeFuncG type='linear' slope='2.1' intercept='-0.55'/%3E%3CfeFuncB type='linear' slope='2.1' intercept='-0.55'/%3E%3CfeFuncA type='gamma' amplitude='1' exponent='2.1' offset='0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='110' height='110' filter='url(%23n)'/%3E%3C/svg%3E");
       --grain-mid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' seed='29' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.33 0.33 0.33 0 0.05 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 -0.06 0.33 0.33 0.33 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.3' intercept='-0.65'/%3E%3CfeFuncG type='linear' slope='2.3' intercept='-0.65'/%3E%3CfeFuncB type='linear' slope='2.3' intercept='-0.65'/%3E%3CfeFuncA type='gamma' amplitude='1' exponent='3.0' offset='0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
       --grain-coarse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.26' numOctaves='3' seed='41' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.33 0.33 0.33 0 0.05 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 -0.06 0.33 0.33 0.33 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.7' intercept='-0.85'/%3E%3CfeFuncG type='linear' slope='2.7' intercept='-0.85'/%3E%3CfeFuncB type='linear' slope='2.7' intercept='-0.85'/%3E%3CfeFuncA type='gamma' amplitude='1' exponent='3.6' offset='0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-      /* ── 필름 베이스 가장자리 · 퍼포레이션 ── */
-      --film-edge-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='44'%3E%3Crect width='12' height='44' fill='%232A2018'/%3E%3Crect x='3' y='7' width='6' height='8' rx='1.7' fill='%23EADDC4' opacity='0.86'/%3E%3Crect x='3' y='29' width='6' height='8' rx='1.7' fill='%23EADDC4' opacity='0.86'/%3E%3C/svg%3E");
       --film-vignette: 0.55;
       --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.15 0.15 0.15 0 0.55 0.15 0.15 0.15 0 0.55 0.15 0.15 0.15 0 0.55 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
       /* 필름 한 롤을 스캔한 듯한 고운 입자(다른 배율) 한 겹 더 */
@@ -58,6 +68,7 @@
       --grain: 0.34;
       --grain-blend: multiply;
       --film-vignette: 1;
+      --leak-opacity: 1;
     }
 
     html[data-theme="charcoal"] {
@@ -66,15 +77,28 @@
       --surface-soft: #2A2522;
       --ink: #F4EFE6;
       --ink-muted: #B5A99B;
-      --ink-faint: #82766A;
+      --ink-faint: #9A8C7C;
       --accent: #D7A38A;
       --accent-soft: rgba(215, 163, 138, 0.10);
       --gold: #C6A97A;
       --line: rgba(244, 239, 230, 0.18);
       --line-soft: rgba(244, 239, 230, 0.085);
       --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-      --grain: 0.30;
+      --grain: 0.16;
       --grain-blend: screen;
+      /* 어두운 테마: 바탕·카드는 테마 색 그대로 두고, 필름 빛은 아주 옅게만 */
+      --wash-top: rgba(255, 242, 220, 0.06);
+      --wash-bottom: rgba(0, 0, 0, 0.24);
+      --wash-sheen: rgba(255, 240, 216, 0.05);
+      --wash-tint: rgba(255, 238, 210, 0.04);
+      --wash-deep: rgba(0, 0, 0, 0.12);
+      --card-sheen: linear-gradient(180deg, rgba(255, 247, 231, 0.055) 0%, rgba(0, 0, 0, 0.12) 100%);
+      --card-edge: rgba(244, 239, 230, 0.14);
+      --card-glow: rgba(255, 255, 255, 0.05);
+      --card-under: rgba(255, 255, 255, 0.04);
+      --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
+      --leak-opacity: 0.30;
+      --film-vignette: 0.55;
     }
 
     html[data-theme="olive"] {
@@ -83,15 +107,28 @@
       --surface-soft: #303A31;
       --ink: #EFEAD9;
       --ink-muted: #BFC3AF;
-      --ink-faint: #8B9382;
+      --ink-faint: #9CA493;
       --accent: #D8C08A;
       --accent-soft: rgba(216, 192, 138, 0.10);
       --gold: #C9B183;
       --line: rgba(239, 234, 217, 0.18);
       --line-soft: rgba(239, 234, 217, 0.085);
       --shadow: 0 14px 34px rgba(0, 0, 0, 0.40);
-      --grain: 0.30;
+      --grain: 0.16;
       --grain-blend: screen;
+      /* 어두운 테마: 바탕·카드는 테마 색 그대로 두고, 필름 빛은 아주 옅게만 */
+      --wash-top: rgba(255, 242, 220, 0.06);
+      --wash-bottom: rgba(0, 0, 0, 0.24);
+      --wash-sheen: rgba(255, 240, 216, 0.05);
+      --wash-tint: rgba(255, 238, 210, 0.04);
+      --wash-deep: rgba(0, 0, 0, 0.12);
+      --card-sheen: linear-gradient(180deg, rgba(255, 247, 231, 0.055) 0%, rgba(0, 0, 0, 0.12) 100%);
+      --card-edge: rgba(244, 239, 230, 0.14);
+      --card-glow: rgba(255, 255, 255, 0.05);
+      --card-under: rgba(255, 255, 255, 0.04);
+      --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
+      --leak-opacity: 0.30;
+      --film-vignette: 0.55;
     }
 
     html[data-theme="burgundy"] {
@@ -100,15 +137,28 @@
       --surface-soft: #3A1D25;
       --ink: #F2E7DF;
       --ink-muted: #C6AEA6;
-      --ink-faint: #96797A;
+      --ink-faint: #B49797;
       --accent: #E3B7A4;
       --accent-soft: rgba(227, 183, 164, 0.10);
       --gold: #D3AE86;
       --line: rgba(242, 231, 223, 0.18);
       --line-soft: rgba(242, 231, 223, 0.085);
       --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-      --grain: 0.30;
+      --grain: 0.16;
       --grain-blend: screen;
+      /* 어두운 테마: 바탕·카드는 테마 색 그대로 두고, 필름 빛은 아주 옅게만 */
+      --wash-top: rgba(255, 242, 220, 0.06);
+      --wash-bottom: rgba(0, 0, 0, 0.24);
+      --wash-sheen: rgba(255, 240, 216, 0.05);
+      --wash-tint: rgba(255, 238, 210, 0.04);
+      --wash-deep: rgba(0, 0, 0, 0.12);
+      --card-sheen: linear-gradient(180deg, rgba(255, 247, 231, 0.055) 0%, rgba(0, 0, 0, 0.12) 100%);
+      --card-edge: rgba(244, 239, 230, 0.14);
+      --card-glow: rgba(255, 255, 255, 0.05);
+      --card-under: rgba(255, 255, 255, 0.04);
+      --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
+      --leak-opacity: 0.30;
+      --film-vignette: 0.55;
     }
 
     /* ── 직접 꾸미기 → 글꼴 : 고른 글꼴이 제목·본문·시 구절에 적용됩니다 ── */
@@ -243,10 +293,10 @@
       background-color: var(--bg);
       background-image:
         var(--mottle-img),
-        radial-gradient(118% 46% at 50% 0%, rgba(255, 252, 244, 0.58) 0%, rgba(255, 252, 244, 0) 62%),
-        radial-gradient(104% 30% at 50% 100%, rgba(124, 94, 62, 0.18) 0%, rgba(124, 94, 62, 0) 70%),
-        linear-gradient(180deg, rgba(255, 248, 236, 0.30) 0%, rgba(255, 248, 236, 0) 14%),
-        linear-gradient(180deg, rgba(255, 250, 238, 0.18) 0%, rgba(120, 86, 52, 0.04) 58%, rgba(92, 60, 28, 0.08) 100%);
+        radial-gradient(118% 46% at 50% 0%, var(--wash-top) 0%, transparent 62%),
+        radial-gradient(104% 30% at 50% 100%, var(--wash-bottom) 0%, transparent 70%),
+        linear-gradient(180deg, var(--wash-sheen) 0%, transparent 14%),
+        linear-gradient(180deg, var(--wash-tint) 0%, transparent 58%, var(--wash-deep) 100%);
       background-size: 320px 320px, auto, auto, auto, auto;
       background-blend-mode: soft-light, normal, normal, normal, normal;
       min-height: 100vh;
@@ -1004,7 +1054,7 @@
       font-family: var(--font-caps);
       font-size: 11.5px;
       letter-spacing: 0.08em;
-      color: #9A6F2A;
+      color: var(--gold);
     }
 
     /* 포스터 아래 정보 띠 */
@@ -1455,38 +1505,12 @@
     /* 필름 베이스 가장자리(퍼포레이션) + 롤 전체의 노출 편차 */
     .film-roll {
       position: relative;
-      padding: 0 12px calc(40px + env(safe-area-inset-bottom));
+      padding: 0 0 calc(40px + env(safe-area-inset-bottom));
       margin-bottom: calc(-40px - env(safe-area-inset-bottom));
       counter-reset: frame;
       background-image:
-        radial-gradient(120% 30% at 50% 0%, rgba(255, 250, 238, 0.40) 0%, rgba(255, 250, 238, 0) 60%),
-        linear-gradient(180deg, rgba(255, 249, 236, 0.20) 0%, rgba(255, 249, 236, 0) 12%, rgba(126, 92, 56, 0.03) 55%, rgba(96, 64, 30, 0.04) 100%);
-    }
-
-    .film-roll::before,
-    .film-roll::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 12px;
-      background-color: #2A2018;
-      background-image: var(--film-edge-img);
-      background-size: 12px 44px;
-      background-repeat: repeat-y;
-      pointer-events: none;
-      z-index: 3;
-      box-shadow: inset 0 0 0 1px rgba(255, 226, 186, 0.09);
-    }
-
-    .film-roll::before {
-      left: 0;
-      box-shadow: inset 0 0 0 1px rgba(255, 226, 186, 0.09), inset -8px 0 10px -7px rgba(198, 118, 56, 0.45);
-    }
-
-    .film-roll::after {
-      right: 0;
-      box-shadow: inset 0 0 0 1px rgba(255, 226, 186, 0.09), inset 8px 0 10px -7px rgba(198, 118, 56, 0.45);
+        radial-gradient(120% 30% at 50% 0%, var(--wash-sheen) 0%, transparent 60%),
+        linear-gradient(180deg, var(--wash-tint) 0%, transparent 12%, transparent 100%);
     }
 
     /* 섹션마다 롤의 프레임 번호를 아주 작게 (콘택트 시트) */
@@ -1514,13 +1538,13 @@
     .cal-box,
     .gallery-empty,
     .acc-group {
-      border: 1px solid rgba(28, 25, 23, 0.13);
-      background-color: rgba(252, 246, 235, 0.42);
-      background-image: linear-gradient(180deg, rgba(255, 252, 245, 0.55) 0%, rgba(243, 231, 210, 0.22) 100%);
+      border: 1px solid var(--card-edge);
+      background-color: var(--surface);
+      background-image: var(--card-sheen);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.55),
-        0 1px 0 rgba(255, 255, 255, 0.25),
-        0 10px 24px rgba(74, 48, 24, 0.06);
+        inset 0 1px 0 var(--card-glow),
+        0 1px 0 var(--card-under),
+        var(--card-shadow);
     }
 
     /* 필름 빛 번짐(라이트 리크) — 롤 위에서 은은하게 */
@@ -1530,6 +1554,7 @@
       z-index: 2;
       pointer-events: none;
       mix-blend-mode: screen;
+      opacity: var(--leak-opacity, 1);
       background:
         radial-gradient(300px 190px at 92% 40px, rgba(255, 178, 88, 0.30), rgba(255, 178, 88, 0) 72%),
         radial-gradient(240px 150px at 2% 44%, rgba(228, 150, 120, 0.22), rgba(228, 150, 120, 0) 74%),
