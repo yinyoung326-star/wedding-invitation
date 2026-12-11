@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-font="notoserif" data-theme="olive" data-poster-mood="save">
+<html lang="ko" data-wide data-font="notoserif" data-theme="olive" data-poster-mood="script">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -511,6 +511,44 @@
       font-style: italic;
     }
 
+    /* Save the Date 두 버전 칩: 필기체(Pinyon Script) · 명조(Italiana 계열) */
+    .mood-chip.mc-stack {
+      flex-direction: column;
+      gap: 0;
+      line-height: 1.3;
+      padding: 8px 6px;
+    }
+
+    .mood-chip.mc-stack .mc-latin {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .mood-chip.mc-stack .mc-ko {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      opacity: 0.72;
+    }
+
+    .mood-chip.mc-stack[data-mood="script"] .mc-latin {
+      font-family: "Pinyon Script", cursive;
+      font-size: 18px;
+    }
+
+    .mood-chip.mc-stack[data-mood="save"] .mc-latin {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 13.5px;
+      letter-spacing: 0.02em;
+    }
+
+    /* 칩이 홀수 개가 되었으니 마지막 한 개는 두 칸을 다 써서 가운데로 */
+    .mood-row > .mood-chip:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
     .mood-chip.st-initials {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 13px;
@@ -852,6 +890,58 @@
       color: rgba(250, 247, 240, 0.97);
       text-shadow: 0 1px 9px rgba(0, 0, 0, 0.66), 0 0 18px rgba(0, 0, 0, 0.42);
     }
+
+    /* ── 무드 1-b · Save the Date · 라라랜드 필기체 (Pinyon Script) ── */
+    html[data-poster-mood="script"] .credit-bar,
+    html[data-poster-mood="script"] .billing {
+      display: none;
+    }
+
+    html[data-poster-mood="script"] .poster-title {
+      top: 33.5%;
+      height: 25%;
+      left: 14px;
+      right: 14px;
+    }
+
+    html[data-poster-mood="script"] .poster-title::before {
+      background: radial-gradient(closest-side at 50% 40%, rgba(7, 11, 7, 0.38) 0%, rgba(7, 11, 7, 0.17) 56%, rgba(7, 11, 7, 0) 100%);
+    }
+
+    /* 라라랜드 포스터의 노을빛: 제목 뒤로 아주 옅은 크림 골드 후광 */
+    html[data-poster-mood="script"] .poster-tone {
+      background:
+        radial-gradient(46% 26% at 50% 44%, rgba(255, 206, 132, 0.14) 0%, rgba(255, 206, 132, 0) 72%),
+        radial-gradient(78% 46% at 50% 43%, rgba(6, 10, 7, 0.22) 0%, rgba(6, 10, 7, 0.10) 55%, rgba(6, 10, 7, 0) 100%),
+        radial-gradient(120% 74% at 50% 46%, transparent 52%, rgba(8, 12, 8, 0.26) 100%);
+    }
+
+    .p-script-save {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* 필기체라 대문자만 쓰지 않고 첫 글자만 대문자로 ('Save the Date') */
+    .p-script-save-title {
+      font-family: var(--font-script);
+      font-size: clamp(44px, 12.8vw, 62px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: 0.004em;
+      color: #F4DF9B;
+      text-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.46),
+        0 2px 12px rgba(0, 0, 0, 0.34),
+        0 6px 30px rgba(255, 198, 108, 0.30);
+    }
+
+    .p-script-save .p-save-body {
+      margin-top: 14px;
+    }
+
+    /* 날짜·장소 두 줄은 기존 에디토리얼(Italiana · Montserrat) 톤 그대로 */
 
     /* 무드 2 · The Apple of Someone's Eye (IMG_8442) */
     .p-apple-main {
@@ -1462,9 +1552,17 @@
 
     .map-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 20px;
+    }
+
+    /* 카카오맵 · 네이버지도 · 티맵 세 버튼이 한 줄에 고르게 */
+    .map-actions .btn-outline {
+      padding: 13px 6px;
+      font-size: 11.5px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
 
     .traffic-list {
@@ -1749,7 +1847,12 @@
 
       <div class="panel-label">포스터 타이틀 <small>첫 화면 문구</small></div>
       <div class="mood-row">
-        <button type="button" class="mood-chip st-serif active" data-mood="save">SAVE THE DATE</button>
+        <button type="button" class="mood-chip mc-stack active" data-mood="script">
+          <span class="mc-latin">Save the Date</span><span class="mc-ko">필기체</span>
+        </button>
+        <button type="button" class="mood-chip mc-stack" data-mood="save">
+          <span class="mc-latin">Save the Date</span><span class="mc-ko">명조</span>
+        </button>
         <button type="button" class="mood-chip st-apple" data-mood="apple">The Apple</button>
         <button type="button" class="mood-chip st-script" data-mood="forever">Forever</button>
         <button type="button" class="mood-chip st-today" data-mood="today">Today</button>
@@ -1826,7 +1929,6 @@
         <div class="cal-grid" id="calGrid"></div>
       </div>
 
-      <a id="icsLink" download="김민석_양인영_결혼식_20270213.ics" class="btn-outline">내 캘린더에 일정 저장하기</a>
     </section>
 
     <!-- ══ 갤러리 ══ -->
@@ -1850,7 +1952,8 @@
 
       <div class="map-actions">
         <a href="https://place.map.kakao.com/871883439" class="btn-outline">카카오맵</a>
-        <a href="https://maps.google.com/?cid=16433463049592649057&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" class="btn-outline">구글지도</a>
+        <a href="https://map.naver.com/p/entry/place/1241035074" class="btn-outline">네이버지도</a>
+        <a href="tmap://route?goalname=%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%98%81%EB%93%B1%ED%8F%AC&amp;goalx=126.8987811&amp;goaly=37.5267168" class="btn-outline">티맵</a>
       </div>
 
       <div class="traffic-list">
@@ -1928,7 +2031,7 @@
     const DEFAULTS = {
       font: "notoserif",
       theme: "olive",
-      mood: "save",
+      mood: "script",
       greeting: "서로의 하루에 조용히 닻을 내리고,\n이제 한 배를 타고 새로운 항해를 시작하려 합니다.\n\n귀한 걸음으로 축복해 주시면\n더없는 기쁨으로 간직하겠습니다.",
       groomParents: "김승기 · 이은호",
       brideParents: "양승룡 · 김명신",
@@ -1946,11 +2049,19 @@
       "gallery-09.jpg", "gallery-10.jpg", "gallery-11.jpg", "gallery-12.jpg"
     ];
     const THEME_CHOICES = ["cream", "charcoal", "olive", "burgundy"];
-    const MOOD_CHOICES = ["save", "apple", "forever", "today"];
+    const MOOD_CHOICES = ["save", "script", "apple", "forever", "today"];
 
     const TITLES = {
       save: '<div class="p-save">'
         + '<div class="p-save-title"><span>Save the</span><span>Date</span></div>'
+        + '<div class="p-save-body">'
+        + '<span class="p-save-date">2027. 02. 13 · Saturday · 11:00 AM</span>'
+        + '<span class="p-save-rule"></span>'
+        + '<span class="p-save-venue">THE CONVENTION YEONGDEUNGPO</span>'
+        + '</div>'
+        + '</div>',
+      script: '<div class="p-save p-script-save">'
+        + '<div class="p-script-save-title">Save the Date</div>'
         + '<div class="p-save-body">'
         + '<span class="p-save-date">2027. 02. 13 · Saturday · 11:00 AM</span>'
         + '<span class="p-save-rule"></span>'
@@ -2045,24 +2156,6 @@
         el.textContent = day;
         grid.appendChild(el);
       }
-    }
-
-    function setupIcs() {
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//MinseokInyoung//Wedding//KO",
-        "BEGIN:VEVENT",
-        "DTSTART;TZID=Asia/Seoul:20270213T110000",
-        "DTEND;TZID=Asia/Seoul:20270213T130000",
-        "SUMMARY:김민석 ♥ 양인영 결혼식",
-        "LOCATION:더컨벤션 영등포 2층 다이너스티홀 (서울 영등포구 국회대로38길 2)",
-        "DESCRIPTION:2027년 2월 13일 토요일 오전 11시",
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      document.getElementById("icsLink").href = URL.createObjectURL(blob);
     }
 
     function renderCover() {
@@ -2275,6 +2368,16 @@
        이번 필름 에디토리얼 무드가 그대로 보이도록 한 번만 정리한다. */
     const LOOK_MIGRATION_KEY = "inv_look_v3";
 
+    /* 새 필기체 버전이 기본이 되도록, 예전에 이 기기에 저장된 '명조(save)' 선택만 한 번 풀어 준다.
+       이후에 다시 명조를 고르면 그 선택은 그대로 남는다. */
+    const MOOD_MIGRATION_KEY = "inv_mood_v2_script";
+
+    function migrateMood() {
+      if (localStorage.getItem(MOOD_MIGRATION_KEY) === "done") return;
+      if (localStorage.getItem(KEYS.mood) === "save") localStorage.removeItem(KEYS.mood);
+      localStorage.setItem(MOOD_MIGRATION_KEY, "done");
+    }
+
     function migrateLook() {
       if (localStorage.getItem(LOOK_MIGRATION_KEY) === "done") return;
       const storedFont = localStorage.getItem(KEYS.font);
@@ -2393,7 +2496,7 @@
 
     renderDday();
     renderCalendar();
-    setupIcs();
+    migrateMood();
     migrateLook();
     syncViews();
     renderCover();
