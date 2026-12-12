@@ -2026,7 +2026,7 @@
       background: var(--bg);
       border: 1px solid var(--line);
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
-      padding: 26px 20px 20px;
+      padding: 24px 20px 18px;
     }
 
     .rsvp-close {
@@ -2121,13 +2121,26 @@
       color: var(--ink-faint);
     }
 
-    .rsvp-form .gb-field textarea {
-      min-height: 72px;
+    /* 다섯 항목이 스크롤 없이 한 화면에 들어가도록 간격을 조입니다 */
+    .rsvp-form .rsvp-title {
+      margin-bottom: 12px;
+    }
+
+    .rsvp-form .rsvp-sub {
+      margin-bottom: 14px;
     }
 
     .rsvp-field {
       display: block;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
+    }
+
+    .rsvp-form .gb-field {
+      margin-bottom: 8px;
+    }
+
+    .rsvp-form .gb-hint {
+      margin-top: 8px;
     }
 
     .rsvp-seg {
@@ -2141,7 +2154,7 @@
     }
 
     .rsvp-seg button {
-      padding: 10px 6px;
+      padding: 9px 6px;
       border: 1px solid var(--line-soft);
       border-radius: var(--radius);
       background: var(--surface-soft);
@@ -2287,18 +2300,6 @@
       margin-top: 2px;
       font-size: 11px;
       color: var(--ink-faint);
-      overflow-wrap: anywhere;
-    }
-
-    .rsvp-admin-item .ra-note {
-      margin: 6px 0 0;
-      padding-top: 6px;
-      border-top: 1px dashed var(--line-soft);
-      font-family: var(--font-serif);
-      font-size: 11.5px;
-      line-height: 1.8;
-      color: var(--ink-muted);
-      white-space: pre-line;
       overflow-wrap: anywhere;
     }
 
@@ -2744,7 +2745,7 @@
       <form class="rsvp-form" id="rsvpForm" hidden autocomplete="off" novalidate>
         <div class="rsvp-kicker">RSVP</div>
         <h3 class="rsvp-title">참석 의사 전달</h3>
-        <p class="rsvp-sub" style="margin-bottom:16px;">소중한 걸음으로 축복해 주시면<br/>더없는 기쁨으로 모시겠습니다.</p>
+        <p class="rsvp-sub">소중한 걸음으로 축복해 주시면<br/>더없는 기쁨으로 모시겠습니다.</p>
 
         <div class="rsvp-field">
           <span class="gb-label">구분</span>
@@ -2768,7 +2769,7 @@
         </label>
 
         <div class="rsvp-field" id="rsvpGuestsField">
-          <span class="gb-label">동행 인원 <small>본인 포함</small></span>
+          <span class="gb-label">참석 인원 <small>본인 포함</small></span>
           <div class="rsvp-stepper">
             <button type="button" id="rsvpMinus" aria-label="인원 줄이기">−</button>
             <span id="rsvpGuestsVal">1명</span>
@@ -2784,16 +2785,6 @@
             <button type="button" data-meal="undecided" class="active">미정</button>
           </div>
         </div>
-
-        <label class="gb-field">
-          <span class="gb-label">연락처 <small>선택</small></span>
-          <input type="tel" id="rsvpPhone" name="phone" maxlength="20" placeholder="010-0000-0000" />
-        </label>
-
-        <label class="gb-field">
-          <span class="gb-label">전하실 말씀 <small>선택</small></span>
-          <textarea id="rsvpNote" name="note" maxlength="100" placeholder="전하고 싶은 말씀을 적어 주세요"></textarea>
-        </label>
 
         <button type="submit" class="btn-primary rsvp-primary" id="rsvpSubmit">참석 의사 전달하기</button>
         <p class="gb-hint" id="rsvpHint">전달하신 내용은 신랑·신부에게만 보여요.</p>
@@ -3678,8 +3669,6 @@
       const hintEl = document.getElementById("rsvpHint");
       const submitBtn = document.getElementById("rsvpSubmit");
       const nameEl = document.getElementById("rsvpName");
-      const phoneEl = document.getElementById("rsvpPhone");
-      const noteEl = document.getElementById("rsvpNote");
       const guestsField = document.getElementById("rsvpGuestsField");
       const mealField = document.getElementById("rsvpMealField");
       const guestsVal = document.getElementById("rsvpGuestsVal");
@@ -3919,9 +3908,7 @@
           attending: state.attending,
           name: name,
           guests: state.attending === "yes" ? state.guests : 0,
-          meal: state.attending === "yes" ? state.meal : "no",
-          phone: (phoneEl.value || "").trim().slice(0, 20),
-          note: (noteEl.value || "").replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim().slice(0, 100)
+          meal: state.attending === "yes" ? state.meal : "no"
         };
 
         submitBtn.disabled = true;
@@ -4019,16 +4006,8 @@
         } else {
           parts.push("불참");
         }
-        if (entry.phone) parts.push(entry.phone);
         meta.textContent = parts.join(" · ");
         li.appendChild(meta);
-
-        if (entry.note) {
-          const note = document.createElement("p");
-          note.className = "ra-note";
-          note.textContent = entry.note;
-          li.appendChild(note);
-        }
 
         const actions = document.createElement("div");
         actions.className = "ra-actions";
