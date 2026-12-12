@@ -2895,25 +2895,33 @@
       });
     }
 
+    /* 계좌번호 복사 — 앱 화면(웹뷰)에서도 되도록 execCommand 를 먼저 쓴다.
+       브라우저가 복사를 막으면 계좌번호를 선택해 두고 길게 눌러 복사하도록 안내한다. */
     function copyToClipboard(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        return navigator.clipboard.writeText(text);
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "-1000px";
+      area.style.left = "0";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+
+      const selection = document.getSelection();
+      const previous = selection && selection.rangeCount ? selection.getRangeAt(0) : null;
+
+      area.select();
+      area.setSelectionRange(0, text.length);
+
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+
+      document.body.removeChild(area);
+      if (previous && selection) {
+        selection.removeAllRanges();
+        selection.addRange(previous);
       }
-      return new Promise(function (resolve, reject) {
-        const area = document.createElement("textarea");
-        area.value = text;
-        area.setAttribute("readonly", "");
-        area.style.position = "fixed";
-        area.style.top = "-1000px";
-        area.style.opacity = "0";
-        document.body.appendChild(area);
-        area.select();
-        area.setSelectionRange(0, text.length);
-        let ok = false;
-        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
-        document.body.removeChild(area);
-        ok ? resolve() : reject(new Error("copy failed"));
-      });
+      return ok;
     }
 
     function syncViews() {
@@ -3028,20 +3036,29 @@
     document.getElementById("groomAccList").addEventListener("click", (ev) => {
       const btn = ev.target.closest("[data-copy]");
       if (!btn) return;
+
       const text = btn.getAttribute("data-copy") || "";
-      copyToClipboard(text)
-        .then(() => {
-          btn.classList.add("done");
-          btn.textContent = "복사됨";
-          showToast("계좌번호를 복사했어요");
-          setTimeout(() => {
-            btn.classList.remove("done");
-            btn.textContent = "복사";
-          }, 1600);
-        })
-        .catch(() => {
-          showToast("복사가 안 됐어요. 계좌번호를 길게 눌러 복사해 주세요");
-        });
+      if (copyToClipboard(text)) {
+        btn.classList.add("done");
+        btn.textContent = "복사됨";
+        showToast("계좌번호를 복사했어요");
+        setTimeout(() => {
+          btn.classList.remove("done");
+          btn.textContent = "복사";
+        }, 1600);
+        return;
+      }
+
+      /* 복사가 막힌 화면 — 계좌번호를 선택해 두고 길게 눌러 복사하게 한다 */
+      const numEl = btn.closest(".acc-item") && btn.closest(".acc-item").querySelector(".acc-num");
+      if (numEl && window.getSelection) {
+        const range = document.createRange();
+        range.selectNodeContents(numEl);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+      showToast("계좌번호를 길게 눌러 복사해 주세요");
     });
 
     /* ══ 방명록 ══ */
