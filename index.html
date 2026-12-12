@@ -1648,6 +1648,299 @@
       gap: 8px;
     }
 
+    /* ══ 방명록 (GUESTBOOK · 축하의 한마디) ══ */
+    .gb-lead {
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.9;
+      letter-spacing: 0.02em;
+      color: var(--ink-muted);
+      margin: -8px 0 24px;
+    }
+
+    .gb-form {
+      position: relative;
+      border: 1px solid var(--line-soft);
+      background: var(--surface);
+      padding: 18px 16px 16px;
+      margin-bottom: 26px;
+      box-shadow: var(--card-shadow);
+    }
+
+    /* 필름 프레임처럼 한 겹 안쪽에 얇은 테두리 */
+    .gb-form::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid var(--line-soft);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .gb-form-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+    }
+
+    .gb-field {
+      display: block;
+      min-width: 0;
+      margin-bottom: 12px;
+    }
+
+    .gb-label {
+      display: block;
+      font-family: var(--font-caps);
+      font-size: 8.5px;
+      letter-spacing: 0.24em;
+      text-indent: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .gb-field input,
+    .gb-field textarea {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 11px;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .gb-field textarea {
+      resize: none;
+      min-height: 92px;
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      line-height: 1.95;
+    }
+
+    .gb-field input::placeholder,
+    .gb-field textarea::placeholder {
+      color: var(--ink-faint);
+      opacity: 0.8;
+    }
+
+    .gb-field input:focus,
+    .gb-field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: var(--surface);
+    }
+
+    .gb-submit {
+      margin-top: 2px;
+      letter-spacing: 0.06em;
+    }
+
+    .gb-submit:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .gb-hint {
+      margin: 10px 0 0;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+      color: var(--ink-faint);
+    }
+
+    .gb-hint.is-error {
+      color: var(--accent);
+    }
+
+    .gb-count {
+      text-align: center;
+      font-family: var(--font-caps);
+      font-size: 8.5px;
+      letter-spacing: 0.26em;
+      text-indent: 0.26em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 12px;
+    }
+
+    .gb-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .gb-card {
+      position: relative;
+      border: 1px solid var(--line-soft);
+      background: var(--surface);
+      padding: 14px 14px 13px 16px;
+    }
+
+    .gb-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    .gb-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-right: 34px;
+    }
+
+    .gb-name {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .gb-date {
+      flex: none;
+      font-family: var(--font-caps);
+      font-size: 8px;
+      letter-spacing: 0.16em;
+      color: var(--ink-faint);
+      white-space: nowrap;
+    }
+
+    .gb-msg {
+      margin: 8px 0 0;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      line-height: 1.95;
+      letter-spacing: 0.01em;
+      color: var(--ink-muted);
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    .gb-del {
+      position: absolute;
+      top: 8px;
+      right: 6px;
+      border: none;
+      background: none;
+      padding: 6px 7px;
+      font-family: var(--font-caps);
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      color: var(--ink-faint);
+      opacity: 0.75;
+      cursor: pointer;
+    }
+
+    .gb-del:hover,
+    .gb-del:focus-visible {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .gb-del-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .gb-del-box[hidden] {
+      display: none;
+    }
+
+    .gb-del-pw {
+      flex: 1 1 96px;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 8px 9px;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .gb-del-pw:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .gb-del-ok,
+    .gb-del-cancel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: transparent;
+      padding: 8px 11px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--ink);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .gb-del-ok {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .gb-del-ok:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .gb-del-err {
+      flex-basis: 100%;
+      margin: 2px 0 0;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      color: var(--accent);
+    }
+
+    .gb-del-err[hidden] {
+      display: none;
+    }
+
+    .gb-empty {
+      border: 1px dashed var(--line);
+      padding: 26px 18px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      line-height: 1.95;
+      letter-spacing: 0.02em;
+      color: var(--ink-faint);
+      white-space: pre-line;
+    }
+
     /* ══ 푸터 & 토스트 ══ */
     .footer-note {
       padding: 34px 24px 30px;
@@ -1976,6 +2269,35 @@
           <div style="font-size:11px;color:var(--ink-faint);padding-top:2px;">계좌번호를 길게 눌러 복사할 수 있어요</div>
         </div>
       </div>
+    </section>
+
+    <!-- ══ 방명록 ══ -->
+    <section id="guestbook">
+      <div class="sec-kicker">Guestbook</div>
+      <h2 class="sec-title">축하의 한마디</h2>
+      <p class="gb-lead">저희 두 사람에게 따뜻한 마음을 남겨 주세요.</p>
+
+      <form class="gb-form" id="gbForm" autocomplete="off" novalidate>
+        <div class="gb-form-row">
+          <label class="gb-field">
+            <span class="gb-label">성함</span>
+            <input type="text" id="gbName" name="name" maxlength="20" placeholder="성함" required />
+          </label>
+          <label class="gb-field">
+            <span class="gb-label">비밀번호</span>
+            <input type="password" id="gbPw" name="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="숫자 4자리" required />
+          </label>
+        </div>
+        <label class="gb-field">
+          <span class="gb-label">축하 메시지</span>
+          <textarea id="gbMessage" name="message" maxlength="300" placeholder="축하의 마음을 적어 주세요" required></textarea>
+        </label>
+        <button type="submit" class="btn-primary gb-submit" id="gbSubmit">마음 남기기</button>
+        <p class="gb-hint" id="gbHint">비밀번호는 글을 지울 때만 쓰여요.</p>
+      </form>
+
+      <div class="gb-count" id="gbCount"></div>
+      <ul class="gb-list" id="gbList" aria-live="polite"></ul>
     </section>
 
     <div class="footer-note">
@@ -2476,6 +2798,331 @@
         btn.classList.toggle("open", body.classList.contains("open"));
       });
     });
+
+    /* ══ 방명록 ══ */
+    (function guestbookInit() {
+      const section = document.getElementById("guestbook");
+      if (!section) return;
+
+      // 청첩장(Vercel)은 서버 API, 미니앱은 이 기기의 localStorage 를 씁니다.
+      const REMOTE = true;
+      const STORE_KEY = "inv_guestbook";
+      const DEFAULT_HINT = "비밀번호는 글을 지울 때만 쓰여요.";
+
+      const form = document.getElementById("gbForm");
+      const listEl = document.getElementById("gbList");
+      const countEl = document.getElementById("gbCount");
+      const nameEl = document.getElementById("gbName");
+      const pwEl = document.getElementById("gbPw");
+      const msgEl = document.getElementById("gbMessage");
+      const hintEl = document.getElementById("gbHint");
+      const submitEl = document.getElementById("gbSubmit");
+
+      let entries = [];
+
+      function setHint(text, isError) {
+        hintEl.textContent = text;
+        hintEl.classList.toggle("is-error", !!isError);
+      }
+
+      function formatDate(iso) {
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return d.getFullYear() + "." + mm + "." + dd;
+      }
+
+      function sortNewest(list) {
+        return list.slice().sort(function (a, b) {
+          return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+        });
+      }
+
+      /* ── 저장소 ── */
+      function readLocal() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function writeLocal(list) {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(list));
+        } catch (err) {
+          /* 저장 공간이 가득 차면 조용히 넘어갑니다 */
+        }
+      }
+
+      async function loadEntries() {
+        if (!REMOTE) {
+          entries = sortNewest(readLocal());
+          render();
+          return;
+        }
+        try {
+          const res = await fetch("/api/guestbook", { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          entries = Array.isArray(data.entries) ? data.entries : [];
+          render();
+        } catch (err) {
+          renderLoadError();
+        }
+      }
+
+      async function createEntry(payload) {
+        if (!REMOTE) {
+          const entry = {
+            id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+            name: payload.name,
+            message: payload.message,
+            createdAt: new Date().toISOString(),
+            pw: payload.password
+          };
+          const all = readLocal();
+          all.push(entry);
+          writeLocal(all);
+          entries = sortNewest(all);
+          return { ok: true };
+        }
+        const res = await fetch("/api/guestbook", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(function () { return {}; });
+        if (!res.ok) return { ok: false, error: data.error || "등록하지 못했어요. 잠시 후 다시 시도해 주세요." };
+        entries = Array.isArray(data.entries) ? data.entries : entries;
+        return { ok: true };
+      }
+
+      async function removeEntry(id, password) {
+        if (!REMOTE) {
+          const all = readLocal();
+          const target = all.find(function (item) { return item.id === id; });
+          if (!target) return { ok: false, error: "이미 지워진 글이에요." };
+          if (String(target.pw || "") !== password) return { ok: false, error: "비밀번호가 맞지 않아요." };
+          const next = all.filter(function (item) { return item.id !== id; });
+          writeLocal(next);
+          entries = sortNewest(next);
+          return { ok: true };
+        }
+        const res = await fetch("/api/guestbook", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: id, password: password })
+        });
+        const data = await res.json().catch(function () { return {}; });
+        if (!res.ok) return { ok: false, error: data.error || "지우지 못했어요." };
+        entries = Array.isArray(data.entries)
+          ? data.entries
+          : entries.filter(function (item) { return item.id !== id; });
+        return { ok: true };
+      }
+
+      /* ── 그리기 ── */
+      function staticItem(text, className) {
+        const li = document.createElement("li");
+        li.className = className;
+        li.textContent = text;
+        return li;
+      }
+
+      function renderLoadError() {
+        countEl.textContent = "";
+        listEl.innerHTML = "";
+        listEl.appendChild(staticItem("방명록을 불러오지 못했어요.\n잠시 후 페이지를 다시 열어 주세요.", "gb-empty"));
+      }
+
+      function render() {
+        countEl.textContent = entries.length ? "마음 " + entries.length + "개" : "";
+        listEl.innerHTML = "";
+        if (!entries.length) {
+          listEl.appendChild(staticItem("아직 남겨진 마음이 없어요.\n첫 번째 축하를 남겨 주세요.", "gb-empty"));
+          return;
+        }
+        entries.forEach(function (entry) {
+          listEl.appendChild(buildCard(entry));
+        });
+      }
+
+      function buildCard(entry) {
+        const card = document.createElement("li");
+        card.className = "gb-card";
+
+        const head = document.createElement("div");
+        head.className = "gb-card-head";
+        const name = document.createElement("span");
+        name.className = "gb-name";
+        name.textContent = entry.name || "";
+        const date = document.createElement("span");
+        date.className = "gb-date";
+        date.textContent = formatDate(entry.createdAt);
+        head.appendChild(name);
+        head.appendChild(date);
+
+        const msg = document.createElement("p");
+        msg.className = "gb-msg";
+        msg.textContent = entry.message || "";
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "gb-del";
+        delBtn.textContent = "삭제";
+
+        const box = document.createElement("div");
+        box.className = "gb-del-box";
+        box.hidden = true;
+
+        const pw = document.createElement("input");
+        pw.type = "password";
+        pw.className = "gb-del-pw";
+        pw.setAttribute("inputmode", "numeric");
+        pw.setAttribute("pattern", "[0-9]*");
+        pw.maxLength = 4;
+        pw.placeholder = "비밀번호 4자리";
+
+        const okBtn = document.createElement("button");
+        okBtn.type = "button";
+        okBtn.className = "gb-del-ok";
+        okBtn.textContent = "삭제";
+
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "gb-del-cancel";
+        cancelBtn.textContent = "취소";
+
+        const err = document.createElement("p");
+        err.className = "gb-del-err";
+        err.hidden = true;
+
+        box.appendChild(pw);
+        box.appendChild(okBtn);
+        box.appendChild(cancelBtn);
+        box.appendChild(err);
+
+        delBtn.addEventListener("click", function () {
+          box.hidden = !box.hidden;
+          err.hidden = true;
+          err.textContent = "";
+          if (!box.hidden) pw.focus();
+        });
+
+        cancelBtn.addEventListener("click", function () {
+          box.hidden = true;
+          pw.value = "";
+          err.hidden = true;
+          err.textContent = "";
+        });
+
+        pw.addEventListener("input", function () {
+          pw.value = pw.value.replace(/[^0-9]/g, "").slice(0, 4);
+        });
+
+        function submitDelete() {
+          const password = pw.value.replace(/[^0-9]/g, "");
+          if (!/^[0-9]{4}$/.test(password)) {
+            err.textContent = "비밀번호 숫자 4자리를 넣어 주세요.";
+            err.hidden = false;
+            pw.focus();
+            return;
+          }
+          okBtn.disabled = true;
+          okBtn.textContent = "지우는 중";
+          removeEntry(entry.id, password)
+            .then(function (result) {
+              if (!result.ok) {
+                err.textContent = result.error || "비밀번호가 맞지 않아요.";
+                err.hidden = false;
+                okBtn.disabled = false;
+                okBtn.textContent = "삭제";
+                pw.select();
+                return;
+              }
+              showToast("글을 지웠어요");
+              render();
+            })
+            .catch(function () {
+              err.textContent = "지우지 못했어요. 잠시 후 다시 시도해 주세요.";
+              err.hidden = false;
+              okBtn.disabled = false;
+              okBtn.textContent = "삭제";
+            });
+        }
+
+        okBtn.addEventListener("click", submitDelete);
+        pw.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            submitDelete();
+          }
+        });
+
+        card.appendChild(head);
+        card.appendChild(msg);
+        card.appendChild(box);
+        card.appendChild(delBtn);
+        return card;
+      }
+
+      /* ── 등록 ── */
+      pwEl.addEventListener("input", function () {
+        pwEl.value = pwEl.value.replace(/[^0-9]/g, "").slice(0, 4);
+      });
+
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        const name = nameEl.value.trim().replace(/\s+/g, " ");
+        const message = msgEl.value.replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+        const password = pwEl.value.replace(/[^0-9]/g, "");
+
+        if (!name) {
+          setHint("성함을 적어 주세요.", true);
+          nameEl.focus();
+          return;
+        }
+        if (!/^[0-9]{4}$/.test(password)) {
+          setHint("비밀번호는 숫자 4자리로 정해 주세요.", true);
+          pwEl.focus();
+          return;
+        }
+        if (!message) {
+          setHint("축하 메시지를 적어 주세요.", true);
+          msgEl.focus();
+          return;
+        }
+
+        submitEl.disabled = true;
+        submitEl.textContent = "남기는 중…";
+        setHint(DEFAULT_HINT);
+
+        createEntry({ name: name, password: password, message: message })
+          .then(function (result) {
+            if (!result.ok) {
+              setHint(result.error || "등록하지 못했어요. 잠시 후 다시 시도해 주세요.", true);
+              return;
+            }
+            form.reset();
+            setHint("축하의 마음이 남겨졌어요.");
+            showToast("축하의 마음이 남겨졌어요");
+            render();
+          })
+          .catch(function () {
+            setHint("등록하지 못했어요. 잠시 후 다시 시도해 주세요.", true);
+          })
+          .then(function () {
+            submitEl.disabled = false;
+            submitEl.textContent = "마음 남기기";
+          });
+      });
+
+      loadEntries();
+    })();
 
     renderDday();
     renderCalendar();
