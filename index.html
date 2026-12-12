@@ -2065,6 +2065,8 @@
       font-size: 12px;
       line-height: 1.9;
       letter-spacing: 0.01em;
+      /* 좁은 폰에서 한 줄이 넘칠 때 낱말 중간이 아니라 띄어쓰기에서 접히도록 */
+      word-break: keep-all;
       color: var(--ink-muted);
     }
 
@@ -2350,21 +2352,26 @@
     }
 
     .fn-names {
-      font-family: var(--font-serif);
-      font-size: 13px;
-      letter-spacing: 0.26em;
-      text-indent: 0.26em;
+      /* 영문 대문자 세리프 — 한글 글꼴 선택과 상관없이 포스터 서체 그대로 */
+      font-family: var(--font-poster);
+      font-size: 12.5px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-indent: 0.3em;
+      text-transform: uppercase;
       color: var(--ink);
-      opacity: 0.9;
+      opacity: 0.88;
     }
 
     .fn-info {
-      margin-top: 10px;
-      font-family: var(--font-serif);
-      /* 좁은 폰에서도 한 줄에 담기도록 화면 폭에 맞춰 살짝 줄어듭니다 */
-      font-size: clamp(9.5px, 2.55vw, 10.5px);
-      line-height: 1.95;
-      letter-spacing: 0.03em;
+      margin-top: 11px;
+      font-family: var(--font-poster);
+      /* 좁은 폰에서도 영문 한 줄이 담기도록 화면 폭에 맞춰 살짝 줄어듭니다 */
+      font-size: clamp(8.8px, 2.4vw, 10.2px);
+      font-weight: 400;
+      line-height: 2;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       word-break: keep-all;
       color: var(--ink-faint);
     }
@@ -2716,8 +2723,8 @@
     </section>
 
     <div class="footer-note">
-      <div class="fn-names">김민석 · 양인영</div>
-      <div class="fn-info">2027년 2월 13일 토요일 오전 11시 · 더컨벤션 영등포 2층 다이너스티홀</div>
+      <div class="fn-names">MINSEOK &amp; INYOUNG</div>
+      <div class="fn-info">2027. 02. 13 SAT 11:00 AM · THE CONVENTION YEONGDEUNGPO</div>
     </div>
     </div>
   </div>
@@ -2730,7 +2737,7 @@
       <div class="rsvp-view" id="rsvpIntro">
         <div class="rsvp-kicker">RSVP</div>
         <h3 class="rsvp-title" id="rsvpTitle">참석 의사 전달</h3>
-        <p class="rsvp-sub">축하의 마음으로 참석해 주시는 모든 분들을 귀하게 모실 수 있도록<br/>참석 의사를 미리 전해 주세요.</p>
+        <p class="rsvp-sub">축하의 마음으로 참석해 주시는 모든 분들을<br/>귀하게 모실 수 있도록 참석 의사를 미리 전해 주세요.</p>
         <div class="rsvp-when">
           <span>김민석 · 양인영</span>
           <span>2027년 2월 13일 토요일 오전 11시</span>
