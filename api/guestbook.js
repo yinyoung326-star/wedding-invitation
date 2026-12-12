@@ -1,0 +1,262 @@
+/**
+ * 모바일 청첩장 방명록 API
+ *
+ *   GET    /api/guestbook   → { ok, entries: [{ id, name, message, createdAt }], count }
+ *   POST   /api/guestbook   → { name, password, message } → { ok, entry, entries, count }
+ *   DELETE /api/guestbook   → { id, password } → { ok, entries, count }
+ *
+ * 하객이 남긴 글은 Vercel Blob(비공개 저장소)의 guestbook/entries.json 한 곳에 모아 둡니다.
+ * 비밀번호는 글마다 다른 salt 로 scrypt 해시해서 저장하고, 응답에는 절대 넣지 않습니다.
+ */
+
+const crypto = require("node:crypto");
+const { put, get } = require("@vercel/blob");
+
+const ENTRY_PATH = "guestbook/entries.json";
+const MAX_ENTRIES = 500;
+const NAME_MAX = 20;
+const MESSAGE_MAX = 300;
+const PASSWORD_PATTERN = /^[0-9]{4}$/;
+const MIN_GAP_MS = 3000;
+const recentPosts = new Map();
+
+function send(res, status, body) {
+  res.statusCode = status;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.end(JSON.stringify(body));
+}
+
+function fail(res, status, message) {
+  send(res, status, { ok: false, error: message });
+}
+
+/** 제어문자를 걷어내고 길이를 맞춘 뒤 저장할 문자열로 만듭니다. */
+function cleanText(value, max, options) {
+  const multiline = !!(options && options.multiline);
+  if (typeof value !== "string") return "";
+  let text = value.replace(/\r\n?/g, "\n");
+  text = multiline
+    ? text.replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, "")
+    : text.replace(/[\u0000-\u001F\u007F]+/g, " ");
+  if (multiline) text = text.replace(/\n{3,}/g, "\n\n");
+  text = text.replace(/[ \t]{2,}/g, " ").trim();
+  const chars = Array.from(text);
+  if (chars.length > max) text = chars.slice(0, max).join("").trim();
+  return text;
+}
+
+function hashPassword(password, salt) {
+  return crypto.scryptSync(password, salt, 32).toString("hex");
+}
+
+function isPasswordMatch(password, entry) {
+  try {
+    if (!entry || typeof entry.hash !== "string" || typeof entry.salt !== "string") return false;
+    const candidate = Buffer.from(hashPassword(password, entry.salt), "hex");
+    const expected = Buffer.from(entry.hash, "hex");
+    return candidate.length === expected.length && crypto.timingSafeEqual(candidate, expected);
+  } catch (err) {
+    return false;
+  }
+}
+
+function isAdminKey(key) {
+  const configured = process.env.GUESTBOOK_ADMIN_KEY;
+  if (!configured || typeof key !== "string" || !key) return false;
+  const a = Buffer.from(key);
+  const b = Buffer.from(configured);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+function publicEntry(entry) {
+  return {
+    id: entry.id,
+    name: entry.name,
+    message: entry.message,
+    createdAt: entry.createdAt
+  };
+}
+
+function sortNewest(list) {
+  return list
+    .slice()
+    .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+}
+
+async function readBody(req) {
+  if (req.body && typeof req.body === "object" && !Buffer.isBuffer(req.body)) return req.body;
+  if (typeof req.body === "string") {
+    try {
+      return JSON.parse(req.body);
+    } catch (err) {
+      return {};
+    }
+  }
+  let raw = "";
+  for await (const chunk of req) {
+    raw += chunk;
+    if (raw.length > 20000) return {};
+  }
+  if (!raw) return {};
+  try {
+    return JSON.parse(raw);
+  } catch (err) {
+    return {};
+  }
+}
+
+/** 저장된 방명록을 읽습니다. 없으면 빈 목록. */
+async function readEntries() {
+  const result = await get(ENTRY_PATH, { access: "private", useCache: false });
+  if (!result || result.statusCode === 304 || !result.stream) return { entries: [], etag: null };
+
+  let text = "";
+  try {
+    text = await new Response(result.stream).text();
+  } catch (err) {
+    const decoder = new TextDecoder();
+    for await (const chunk of result.stream) {
+      text += typeof chunk === "string" ? chunk : decoder.decode(chunk, { stream: true });
+    }
+    text += decoder.decode();
+  }
+
+  let entries = [];
+  try {
+    const parsed = JSON.parse(text);
+    if (Array.isArray(parsed)) entries = parsed;
+    else if (parsed && Array.isArray(parsed.entries)) entries = parsed.entries;
+  } catch (err) {
+    entries = [];
+  }
+  let etag = result.blob && result.blob.etag ? result.blob.etag : null;
+  if (!etag && result.headers && typeof result.headers.get === "function") {
+    etag = result.headers.get("etag");
+  }
+  return { entries: entries.filter((e) => e && typeof e.id === "string"), etag: etag || null };
+}
+
+async function writeEntries(entries, etag) {
+  const options = {
+    access: "private",
+    addRandomSuffix: false,
+    allowOverwrite: true,
+    cacheControlMaxAge: 60,
+    contentType: "application/json"
+  };
+  if (etag) options.ifMatch = etag;
+  return put(ENTRY_PATH, JSON.stringify({ updatedAt: new Date().toISOString(), entries }), options);
+}
+
+/**
+ * 방명록을 읽어 mutator 로 고친 뒤 저장합니다.
+ * mutator(entries) -> { next: 배열|null, result: 'ok'|'full'|'missing'|'auth' }
+ * 중간에 다른 사람이 저장해 etag 가 어긋나면 최신 내용으로 다시 시도합니다.
+ */
+async function updateEntries(mutator) {
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    const { entries, etag } = await readEntries();
+    const outcome = mutator(entries.slice());
+    if (!outcome || !outcome.next) return { entries, result: outcome ? outcome.result : "ok" };
+    try {
+      await writeEntries(outcome.next, etag);
+      return { entries: outcome.next, result: outcome.result || "ok" };
+    } catch (err) {
+      if (attempt === 3) throw err;
+      await new Promise((resolve) => setTimeout(resolve, 150 * (attempt + 1)));
+    }
+  }
+  return { entries: [], result: "ok" };
+}
+
+module.exports = async function handler(req, res) {
+  if (req.method === "OPTIONS") {
+    res.statusCode = 204;
+    res.setHeader("Allow", "GET, POST, DELETE, OPTIONS");
+    res.end();
+    return;
+  }
+
+  try {
+    if (req.method === "GET") {
+      const { entries } = await readEntries();
+      const list = sortNewest(entries).map(publicEntry);
+      send(res, 200, { ok: true, entries: list, count: list.length });
+      return;
+    }
+
+    if (req.method === "POST") {
+      const body = await readBody(req);
+      const name = cleanText(body.name, NAME_MAX);
+      const message = cleanText(body.message, MESSAGE_MAX, { multiline: true });
+      const password = typeof body.password === "string" ? body.password.trim() : "";
+
+      if (!name) return fail(res, 400, "성함을 적어 주세요.");
+      if (!PASSWORD_PATTERN.test(password)) return fail(res, 400, "비밀번호는 숫자 4자리로 정해 주세요.");
+      if (!message) return fail(res, 400, "축하 메시지를 적어 주세요.");
+
+      const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
+      const now = Date.now();
+      if (now - (recentPosts.get(ip) || 0) < MIN_GAP_MS) {
+        return fail(res, 429, "잠시 뒤에 다시 남겨 주세요.");
+      }
+      if (recentPosts.size > 500) recentPosts.clear();
+      recentPosts.set(ip, now);
+
+      const salt = crypto.randomBytes(8).toString("hex");
+      const entry = {
+        id: crypto.randomUUID(),
+        name,
+        message,
+        createdAt: new Date().toISOString(),
+        salt,
+        hash: hashPassword(password, salt)
+      };
+
+      const { entries, result } = await updateEntries((list) => {
+        if (list.some((item) => item.id === entry.id)) return { next: list, result: "ok" };
+        if (list.length >= MAX_ENTRIES) return { next: null, result: "full" };
+        list.push(entry);
+        return { next: list, result: "ok" };
+      });
+
+      if (result === "full") return fail(res, 400, "방명록이 가득 찼어요. 신랑·신부에게 알려 주세요.");
+
+      const list = sortNewest(entries).map(publicEntry);
+      send(res, 200, { ok: true, entry: publicEntry(entry), entries: list, count: list.length });
+      return;
+    }
+
+    if (req.method === "DELETE") {
+      const body = await readBody(req);
+      const id = typeof body.id === "string" ? body.id : "";
+      const password = typeof body.password === "string" ? body.password.trim() : "";
+      const adminOk = isAdminKey(body.adminKey);
+
+      if (!id) return fail(res, 400, "지울 글을 찾지 못했어요.");
+
+      const { entries, result } = await updateEntries((list) => {
+        const index = list.findIndex((item) => item.id === id);
+        if (index < 0) return { next: null, result: "missing" };
+        if (!adminOk && !isPasswordMatch(password, list[index])) return { next: null, result: "auth" };
+        list.splice(index, 1);
+        return { next: list, result: "ok" };
+      });
+
+      if (result === "auth") return fail(res, 403, "비밀번호가 맞지 않아요.");
+      if (result === "missing") return fail(res, 404, "이미 지워진 글이에요.");
+
+      const list = sortNewest(entries).map(publicEntry);
+      send(res, 200, { ok: true, entries: list, count: list.length });
+      return;
+    }
+
+    res.setHeader("Allow", "GET, POST, DELETE, OPTIONS");
+    fail(res, 405, "허용되지 않은 요청이에요.");
+  } catch (err) {
+    console.error("[guestbook]", err);
+    fail(res, 500, "잠시 문제가 생겼어요. 다시 시도해 주세요.");
+  }
+};
