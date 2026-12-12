@@ -2283,8 +2283,16 @@
         <input type="text" id="inGroomAcc3" />
       </div>
       <div class="field-group">
-        <label>신부 측 계좌 (예: 카카오뱅크 3333-xx-xxxxxxx 양인영)</label>
-        <input type="text" id="inBrideAcc" />
+        <label>신부 측 계좌 1 · 양인영 (예: 국민은행 676502-04-059104)</label>
+        <input type="text" id="inBrideAcc1" />
+      </div>
+      <div class="field-group">
+        <label>신부 측 계좌 2 · 양승룡 (예: 농협 649-02-204573)</label>
+        <input type="text" id="inBrideAcc2" />
+      </div>
+      <div class="field-group">
+        <label>신부 측 계좌 3 · 김명신 (예: 농협 302-1456-0624-41)</label>
+        <input type="text" id="inBrideAcc3" />
       </div>
 
       <p class="edit-hint">
@@ -2384,10 +2392,8 @@
           <span class="acc-mark">▾</span>
         </button>
         <div class="acc-body" id="accBrideBody">
-          <div class="acc-row">
-            <span id="viewBrideAcc" style="user-select:text;-webkit-user-select:text;">계좌번호를 입력해 주세요</span>
-          </div>
-          <div style="font-size:11px;color:var(--ink-faint);padding-top:2px;">계좌번호를 길게 눌러 복사할 수 있어요</div>
+          <ul class="acc-list" id="brideAccList"></ul>
+          <div class="acc-tip">복사 버튼을 누르거나 계좌번호를 길게 눌러 복사해요</div>
         </div>
       </div>
     </section>
@@ -2450,7 +2456,9 @@
       groomAcc1: "inv_groom_acc_1",
       groomAcc2: "inv_groom_acc_2",
       groomAcc3: "inv_groom_acc_3",
-      brideAcc: "inv_bride_acc",
+      brideAcc1: "inv_bride_acc_1",
+      brideAcc2: "inv_bride_acc_2",
+      brideAcc3: "inv_bride_acc_3",
       coverPhoto: "inv_cover_photo",
       galleryPhotos: "inv_gallery_photos"
     };
@@ -2466,14 +2474,23 @@
       groomAcc1: "국민은행 084002-04-196501",
       groomAcc2: "신한은행 110-065-909983",
       groomAcc3: "하나은행 420-910298-81107",
-      brideAcc: "계좌번호 입력 전 (꾸미기에서 수정 가능)"
+      brideAcc1: "국민은행 676502-04-059104",
+      brideAcc2: "농협 649-02-204573",
+      brideAcc3: "농협 302-1456-0624-41"
     };
 
-    /* 신랑 측 계좌 3건 — 예금주는 고정, 계좌는 DEFAULTS 에서 시작 */
+    /* 계좌 3건씩 — 예금주는 고정, 계좌는 DEFAULTS 에서 시작
+       (신랑 측 김민석 → 김승기 → 이은호 / 신부 측 양인영 → 양승룡 → 김명신) */
     const GROOM_ACCOUNTS = [
       { owner: "김민석", key: "groomAcc1" },
       { owner: "김승기", key: "groomAcc2" },
       { owner: "이은호", key: "groomAcc3" }
+    ];
+
+    const BRIDE_ACCOUNTS = [
+      { owner: "양인영", key: "brideAcc1" },
+      { owner: "양승룡", key: "brideAcc2" },
+      { owner: "김명신", key: "brideAcc3" }
     ];
 
     const THEME_ALIASES = { ivory: "cream", sage: "olive" };
@@ -2862,8 +2879,8 @@
       localStorage.setItem(LOOK_MIGRATION_KEY, "done");
     }
 
-    /* ── 신랑 측 계좌 3건 ── */
-    function getGroomAccLine(acc) {
+    /* ── 계좌 3건 (신랑 측 · 신부 측) ── */
+    function getAccLine(acc) {
       /* 하객 화면(보기 전용)은 코드에 심은 계좌를 그대로 보여 주고,
          ?edit=1 주인 화면에서만 이 기기에 저장된 값을 따른다. */
       const stored = EDIT_MODE ? localStorage.getItem(KEYS[acc.key]) : null;
@@ -2876,13 +2893,13 @@
       return { bank: line.slice(0, cut), number: line.slice(cut + 1).trim() };
     }
 
-    function renderGroomAccounts() {
-      const listEl = document.getElementById("groomAccList");
+    function renderAccounts(listId, accounts) {
+      const listEl = document.getElementById(listId);
       if (!listEl) return;
 
       listEl.innerHTML = "";
-      GROOM_ACCOUNTS.forEach(function (acc) {
-        const parts = splitAccLine(getGroomAccLine(acc));
+      accounts.forEach(function (acc) {
+        const parts = splitAccLine(getAccLine(acc));
         const text = parts.bank ? parts.bank + " " + parts.number : parts.number;
 
         const li = document.createElement("li");
@@ -2910,6 +2927,14 @@
         li.appendChild(btn);
         listEl.appendChild(li);
       });
+    }
+
+    function renderGroomAccounts() {
+      renderAccounts("groomAccList", GROOM_ACCOUNTS);
+    }
+
+    function renderBrideAccounts() {
+      renderAccounts("brideAccList", BRIDE_ACCOUNTS);
     }
 
     /* 계좌번호 복사 — 앱 화면(웹뷰)에서도 되도록 execCommand 를 먼저 쓴다.
@@ -2951,16 +2976,15 @@
       document.getElementById("viewGroomParents").textContent = getVal(KEYS.groomParents, DEFAULTS.groomParents);
       document.getElementById("viewBrideParents").textContent = getVal(KEYS.brideParents, DEFAULTS.brideParents);
       renderGroomAccounts();
-      document.getElementById("viewBrideAcc").textContent = getVal(KEYS.brideAcc, DEFAULTS.brideAcc);
+      renderBrideAccounts();
 
       document.getElementById("inGreeting").value = getVal(KEYS.greeting, DEFAULTS.greeting);
       document.getElementById("inGroomParents").value = localStorage.getItem(KEYS.groomParents) || "";
       document.getElementById("inBrideParents").value = localStorage.getItem(KEYS.brideParents) || "";
-      GROOM_ACCOUNTS.forEach(function (acc) {
+      GROOM_ACCOUNTS.concat(BRIDE_ACCOUNTS).forEach(function (acc) {
         const el = document.getElementById("in" + acc.key.charAt(0).toUpperCase() + acc.key.slice(1));
-        if (el && document.activeElement !== el) el.value = getGroomAccLine(acc);
+        if (el && document.activeElement !== el) el.value = getAccLine(acc);
       });
-      document.getElementById("inBrideAcc").value = localStorage.getItem(KEYS.brideAcc) || "";
     }
 
     // Bind events
@@ -3018,7 +3042,9 @@
       ["inGroomAcc1", KEYS.groomAcc1],
       ["inGroomAcc2", KEYS.groomAcc2],
       ["inGroomAcc3", KEYS.groomAcc3],
-      ["inBrideAcc", KEYS.brideAcc]
+      ["inBrideAcc1", KEYS.brideAcc1],
+      ["inBrideAcc2", KEYS.brideAcc2],
+      ["inBrideAcc3", KEYS.brideAcc3]
     ].forEach(([id, key]) => {
       document.getElementById(id).addEventListener("input", (e) => {
         localStorage.setItem(key, e.target.value);
@@ -3049,34 +3075,42 @@
       });
     });
 
-    /* 계좌번호 복사 — 신랑 측 3건 */
-    document.getElementById("groomAccList").addEventListener("click", (ev) => {
-      const btn = ev.target.closest("[data-copy]");
-      if (!btn) return;
+    /* 계좌번호 복사 — 신랑 측·신부 측 3건씩 */
+    function wireAccCopy(listId) {
+      const listEl = document.getElementById(listId);
+      if (!listEl) return;
 
-      const text = btn.getAttribute("data-copy") || "";
-      if (copyToClipboard(text)) {
-        btn.classList.add("done");
-        btn.textContent = "복사됨";
-        showToast("계좌번호를 복사했어요");
-        setTimeout(() => {
-          btn.classList.remove("done");
-          btn.textContent = "복사";
-        }, 1600);
-        return;
-      }
+      listEl.addEventListener("click", (ev) => {
+        const btn = ev.target.closest("[data-copy]");
+        if (!btn) return;
 
-      /* 복사가 막힌 화면 — 계좌번호를 선택해 두고 길게 눌러 복사하게 한다 */
-      const numEl = btn.closest(".acc-item") && btn.closest(".acc-item").querySelector(".acc-num");
-      if (numEl && window.getSelection) {
-        const range = document.createRange();
-        range.selectNodeContents(numEl);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-      }
-      showToast("계좌번호를 길게 눌러 복사해 주세요");
-    });
+        const text = btn.getAttribute("data-copy") || "";
+        if (copyToClipboard(text)) {
+          btn.classList.add("done");
+          btn.textContent = "복사됨";
+          showToast("계좌번호를 복사했어요");
+          setTimeout(() => {
+            btn.classList.remove("done");
+            btn.textContent = "복사";
+          }, 1600);
+          return;
+        }
+
+        /* 복사가 막힌 화면 — 계좌번호를 선택해 두고 길게 눌러 복사하게 한다 */
+        const numEl = btn.closest(".acc-item") && btn.closest(".acc-item").querySelector(".acc-num");
+        if (numEl && window.getSelection) {
+          const range = document.createRange();
+          range.selectNodeContents(numEl);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        showToast("계좌번호를 길게 눌러 복사해 주세요");
+      });
+    }
+
+    wireAccCopy("groomAccList");
+    wireAccCopy("brideAccList");
 
     /* ══ 방명록 ══ */
     (function guestbookInit() {
