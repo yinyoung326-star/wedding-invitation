@@ -17,8 +17,23 @@ const MAX_ENTRIES = 500;
 const NAME_MAX = 20;
 const MESSAGE_MAX = 300;
 const PASSWORD_PATTERN = /^[0-9]{4}$/;
-const MIN_GAP_MS = 3000;
+/* 예식장 와이파이처럼 여러 하객이 같은 IP를 쓰는 경우가 있어,
+   아주 짧은 간격은 막지 않고 1분에 5개까지만 받습니다. */
+const RATE_WINDOW_MS = 60 * 1000;
+const RATE_MAX = 5;
 const recentPosts = new Map();
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const record = recentPosts.get(ip);
+  if (!record || now - record.start >= RATE_WINDOW_MS) {
+    if (recentPosts.size > 2000) recentPosts.clear();
+    recentPosts.set(ip, { start: now, count: 1 });
+    return false;
+  }
+  record.count += 1;
+  return record.count > RATE_MAX;
+}
 
 function send(res, status, body) {
   res.statusCode = status;
@@ -198,12 +213,9 @@ module.exports = async function handler(req, res) {
       if (!message) return fail(res, 400, "축하 메시지를 적어 주세요.");
 
       const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
-      const now = Date.now();
-      if (now - (recentPosts.get(ip) || 0) < MIN_GAP_MS) {
+      if (isRateLimited(ip)) {
         return fail(res, 429, "잠시 뒤에 다시 남겨 주세요.");
       }
-      if (recentPosts.size > 500) recentPosts.clear();
-      recentPosts.set(ip, now);
 
       const salt = crypto.randomBytes(8).toString("hex");
       const entry = {
