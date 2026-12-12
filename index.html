@@ -2135,6 +2135,13 @@
       margin-bottom: 8px;
     }
 
+    /* 불참을 고르면 참석 인원·식사 여부 칸이 실제로 사라지도록
+       (display:block 이 hidden 속성을 덮어쓰지 않게) */
+    .rsvp-field[hidden],
+    .rsvp-form .gb-field[hidden] {
+      display: none;
+    }
+
     .rsvp-form .gb-field {
       margin-bottom: 8px;
     }
