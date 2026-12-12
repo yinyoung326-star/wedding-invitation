@@ -1974,6 +1974,8 @@
       font-size: 12.5px;
       line-height: 1.95;
       letter-spacing: 0.02em;
+      /* 좁은 폰에서도 세 줄이 낱말 중간에서 꺾이지 않고 띄어쓰기에서 접히도록 */
+      word-break: keep-all;
       color: var(--ink-muted);
       margin: -6px 0 20px;
     }
@@ -2687,7 +2689,7 @@
     <section id="rsvpSection">
       <div class="sec-kicker">RSVP</div>
       <h2 class="sec-title">참석 여부 전달</h2>
-      <p class="rsvp-lead">결혼식에 참석해 주시는 모든 분들을 더욱 특별하게 모시고자 하오니,<br/>참석 여부를 미리 전해 주시면 큰 도움이 됩니다.</p>
+      <p class="rsvp-lead">결혼식에 참석해 주시는 모든 분들을<br/>더욱 특별하게 모시고자 하오니,<br/>참석 여부를 미리 전해 주시면 큰 도움이 됩니다.</p>
       <div class="rsvp-cta">
         <button type="button" class="btn-outline" data-rsvp-open>참석 의사 전달하기</button>
       </div>
