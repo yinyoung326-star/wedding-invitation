@@ -2,9 +2,12 @@
  * 모바일 청첩장 참석 의사(RSVP) API
  *
  *   GET    /api/rsvp  → { ok, entries: [...], summary: {...} }
- *   POST   /api/rsvp  → { side, attending, name, guests, meal, phone?, note? }
+ *   POST   /api/rsvp  → { side, attending, name, guests, meal }
  *                       → { ok, entry, entries, summary }
  *   DELETE /api/rsvp  → { id } → { ok, entries, summary }
+ *
+ * 연락처·전할 말은 받지 않습니다(방명록으로 일원화). 예전에 보낸 요청에 그 값이 남아 있어도
+ * 무시하고 저장하지 않으며, 응답에도 담지 않습니다.
  *
  * 하객이 전달한 참석 의사는 Vercel Blob(비공개 저장소)의 rsvp/entries.json 한 곳에 모아 둡니다.
  * 방명록(guestbook.js)과 같은 방식으로, 저장 후 다시 읽어 실제 반영을 확인합니다.
@@ -16,8 +19,6 @@ const { put, get } = require("@vercel/blob");
 const ENTRY_PATH = "rsvp/entries.json";
 const MAX_ENTRIES = 1000;
 const NAME_MAX = 20;
-const PHONE_MAX = 20;
-const NOTE_MAX = 100;
 const GUESTS_MAX = 10;
 const SIDES = ["groom", "bride"];
 const ATTENDING = ["yes", "no"];
@@ -167,8 +168,6 @@ function publicEntry(entry) {
     name: entry.name,
     guests: entry.guests,
     meal: entry.meal,
-    phone: entry.phone || "",
-    note: entry.note || "",
     createdAt: entry.createdAt
   };
 }
@@ -232,8 +231,6 @@ module.exports = async function handler(req, res) {
       const side = typeof body.side === "string" ? body.side.trim() : "";
       const attending = typeof body.attending === "string" ? body.attending.trim() : "";
       const name = cleanText(body.name, NAME_MAX);
-      const phone = cleanText(body.phone, PHONE_MAX);
-      const note = cleanText(body.note, NOTE_MAX, { multiline: true });
       const mealInput = typeof body.meal === "string" ? body.meal.trim() : "";
 
       if (!SIDES.includes(side)) return fail(res, 400, "신랑측인지 신부측인지 골라 주세요.");
@@ -244,7 +241,7 @@ module.exports = async function handler(req, res) {
       if (attending === "yes") {
         guests = toGuests(body.guests);
         if (!Number.isInteger(guests) || guests < 1 || guests > GUESTS_MAX) {
-          return fail(res, 400, "동행 인원은 본인 포함 1~10명으로 알려 주세요.");
+          return fail(res, 400, "참석 인원은 본인 포함 1~10명으로 알려 주세요.");
         }
       }
 
@@ -263,8 +260,6 @@ module.exports = async function handler(req, res) {
         name,
         guests,
         meal,
-        phone,
-        note,
         createdAt: new Date().toISOString()
       };
 
