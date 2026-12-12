@@ -1697,30 +1697,13 @@
       position: relative;
       padding: 0 0 calc(40px + env(safe-area-inset-bottom));
       margin-bottom: calc(-40px - env(safe-area-inset-bottom));
-      counter-reset: frame;
       background-image:
         radial-gradient(120% 30% at 50% 0%, var(--wash-sheen) 0%, transparent 60%),
         linear-gradient(180deg, var(--wash-tint) 0%, transparent 12%, transparent 100%);
     }
 
-    /* 섹션마다 롤의 프레임 번호를 아주 작게 (콘택트 시트) */
     .film-roll section {
-      counter-increment: frame;
       position: relative;
-    }
-
-    .film-roll section::after {
-      content: counter(frame, decimal-leading-zero) "A";
-      position: absolute;
-      right: 0;
-      bottom: 9px;
-      font-family: var(--font-caps);
-      font-size: 6.5px;
-      font-weight: 400;
-      letter-spacing: 0.18em;
-      color: var(--gold);
-      opacity: 0.42;
-      pointer-events: none;
     }
 
     /* 카드는 흰 상자가 아니라 필름 위에 얹힌 인화지처럼 */
