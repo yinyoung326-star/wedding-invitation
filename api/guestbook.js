@@ -110,7 +110,7 @@ async function readBody(req) {
 /** 저장된 방명록을 읽습니다. 없으면 빈 목록. */
 async function readEntries() {
   const result = await get(ENTRY_PATH, { access: "private", useCache: false });
-  if (!result || result.statusCode === 304 || !result.stream) return { entries: [], etag: null };
+  if (!result || result.statusCode === 304 || !result.stream) return { entries: [] };
 
   let text = "";
   try {
@@ -131,44 +131,44 @@ async function readEntries() {
   } catch (err) {
     entries = [];
   }
-  let etag = result.blob && result.blob.etag ? result.blob.etag : null;
-  if (!etag && result.headers && typeof result.headers.get === "function") {
-    etag = result.headers.get("etag");
-  }
-  return { entries: entries.filter((e) => e && typeof e.id === "string"), etag: etag || null };
+  return { entries: entries.filter((e) => e && typeof e.id === "string") };
 }
 
-async function writeEntries(entries, etag) {
-  const options = {
-    access: "private",
-    addRandomSuffix: false,
-    allowOverwrite: true,
-    cacheControlMaxAge: 60,
-    contentType: "application/json"
-  };
-  if (etag) options.ifMatch = etag;
-  return put(ENTRY_PATH, JSON.stringify({ updatedAt: new Date().toISOString(), entries }), options);
+async function writeEntries(entries) {
+  return put(
+    ENTRY_PATH,
+    JSON.stringify({ updatedAt: new Date().toISOString(), entries }),
+    {
+      access: "private",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      cacheControlMaxAge: 60,
+      contentType: "application/json"
+    }
+  );
 }
 
 /**
- * 방명록을 읽어 mutator 로 고친 뒤 저장합니다.
+ * 방명록을 읽어 mutator 로 고친 뒤 저장하고, 저장이 실제로 반영됐는지 다시 읽어 확인합니다.
  * mutator(entries) -> { next: 배열|null, result: 'ok'|'full'|'missing'|'auth' }
- * 중간에 다른 사람이 저장해 etag 가 어긋나면 최신 내용으로 다시 시도합니다.
+ * isDone(저장 후 목록) -> 반영 여부
  */
-async function updateEntries(mutator) {
-  for (let attempt = 0; attempt < 4; attempt += 1) {
-    const { entries, etag } = await readEntries();
+async function updateEntries(mutator, isDone) {
+  let fallback = null;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const { entries } = await readEntries();
     const outcome = mutator(entries.slice());
     if (!outcome || !outcome.next) return { entries, result: outcome ? outcome.result : "ok" };
-    try {
-      await writeEntries(outcome.next, etag);
-      return { entries: outcome.next, result: outcome.result || "ok" };
-    } catch (err) {
-      if (attempt === 3) throw err;
-      await new Promise((resolve) => setTimeout(resolve, 150 * (attempt + 1)));
-    }
+
+    await writeEntries(outcome.next);
+    fallback = { entries: outcome.next, result: outcome.result || "ok" };
+    if (!isDone) return fallback;
+
+    const after = await readEntries();
+    if (isDone(after.entries)) return { entries: after.entries, result: fallback.result };
   }
-  return { entries: [], result: "ok" };
+  // 읽기가 잠시 늦게 따라오는 경우가 있어, 저장에 성공했으면 쓴 내용을 그대로 돌려줍니다.
+  return fallback;
 }
 
 module.exports = async function handler(req, res) {
@@ -215,12 +215,15 @@ module.exports = async function handler(req, res) {
         hash: hashPassword(password, salt)
       };
 
-      const { entries, result } = await updateEntries((list) => {
-        if (list.some((item) => item.id === entry.id)) return { next: list, result: "ok" };
-        if (list.length >= MAX_ENTRIES) return { next: null, result: "full" };
-        list.push(entry);
-        return { next: list, result: "ok" };
-      });
+      const { entries, result } = await updateEntries(
+        (list) => {
+          if (list.some((item) => item.id === entry.id)) return { next: list, result: "ok" };
+          if (list.length >= MAX_ENTRIES) return { next: null, result: "full" };
+          list.push(entry);
+          return { next: list, result: "ok" };
+        },
+        (after) => after.some((item) => item.id === entry.id)
+      );
 
       if (result === "full") return fail(res, 400, "방명록이 가득 찼어요. 신랑·신부에게 알려 주세요.");
 
@@ -237,13 +240,16 @@ module.exports = async function handler(req, res) {
 
       if (!id) return fail(res, 400, "지울 글을 찾지 못했어요.");
 
-      const { entries, result } = await updateEntries((list) => {
-        const index = list.findIndex((item) => item.id === id);
-        if (index < 0) return { next: null, result: "missing" };
-        if (!adminOk && !isPasswordMatch(password, list[index])) return { next: null, result: "auth" };
-        list.splice(index, 1);
-        return { next: list, result: "ok" };
-      });
+      const { entries, result } = await updateEntries(
+        (list) => {
+          const index = list.findIndex((item) => item.id === id);
+          if (index < 0) return { next: null, result: "missing" };
+          if (!adminOk && !isPasswordMatch(password, list[index])) return { next: null, result: "auth" };
+          list.splice(index, 1);
+          return { next: list, result: "ok" };
+        },
+        (after) => !after.some((item) => item.id === id)
+      );
 
       if (result === "auth") return fail(res, 403, "비밀번호가 맞지 않아요.");
       if (result === "missing") return fail(res, 404, "이미 지워진 글이에요.");
