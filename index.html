@@ -2154,6 +2154,25 @@
         radial-gradient(280px 170px at 72% 97%, rgba(255, 206, 142, 0.24), rgba(255, 206, 142, 0) 76%);
     }
 
+    /* ══ PC에서 사진 '다른 이름으로 저장' 막기 (2026-12-15) ══
+       이미지는 끌어서 저장하거나 선택되지 않게,
+       주소·계좌번호·입력창 글자는 그대로 선택·복사되게 둡니다. */
+    img {
+      -webkit-user-drag: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input,
+    textarea,
+    select,
+    [contenteditable="true"],
+    .acc-num,
+    .venue-addr {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
   </style>
 </head>
 <body>
@@ -3444,6 +3463,38 @@
     syncViews();
     renderCover();
     renderGallery();
+
+    /* ══ PC 저장 방지 — 우클릭 메뉴 · 이미지 드래그 · Ctrl/Cmd+S ══ */
+    (function blockPageSave() {
+      const keepForTyping = (el) =>
+        !!(el && el.closest && el.closest("input, textarea, select, [contenteditable='true']"));
+
+      /* 1) 우클릭 → '다른 이름으로 저장'·'이미지 저장' 메뉴 차단 (입력창 안에서는 그대로) */
+      document.addEventListener("contextmenu", (e) => {
+        if (keepForTyping(e.target)) return;
+        e.preventDefault();
+      });
+
+      /* 2) 사진을 끌어서 바탕화면·폴더로 저장하기 차단 */
+      document.addEventListener(
+        "dragstart",
+        (e) => {
+          const el = e.target;
+          if (el && el.tagName === "IMG") e.preventDefault();
+        },
+        true
+      );
+
+      /* 3) Ctrl+S / Cmd+S (페이지 다른 이름으로 저장) 차단 */
+      document.addEventListener(
+        "keydown",
+        (e) => {
+          if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+          if ((e.key || "").toLowerCase() === "s") e.preventDefault();
+        },
+        true
+      );
+    })();
   </script>
 </body>
 </html>
