@@ -934,6 +934,18 @@
         radial-gradient(120% 74% at 50% 46%, transparent 52%, rgba(8, 12, 8, 0.26) 100%);
     }
 
+    /* 사진 본연의 밝고 맑은 색을 살리도록 위·아래 스크림은 아주 옅게만 (제목 가독성은 .poster-title::before 그늘이 담당) */
+    html[data-poster-mood="script"] .poster-shade {
+      background:
+        linear-gradient(180deg,
+          rgba(16, 13, 8, 0.16) 0%,
+          rgba(16, 13, 8, 0.06) 5%,
+          rgba(16, 13, 8, 0) 12%,
+          rgba(16, 13, 8, 0) 86%,
+          rgba(16, 13, 8, 0.10) 94%,
+          rgba(16, 13, 8, 0.22) 100%);
+    }
+
     .p-script-save {
       display: flex;
       flex-direction: column;
