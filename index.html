@@ -1603,6 +1603,69 @@
       color: var(--gold);
     }
 
+    /* ══ 교통·주차 안내 ══ */
+    .traffic-guide + .traffic-guide,
+    .traffic-guide + .traffic-list {
+      margin-top: 24px;
+    }
+
+    .traffic-heading {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .traffic-rows {
+      border-top: 1px solid var(--line-soft);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .traffic-rows p {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      column-gap: 12px;
+      align-items: start;
+      margin: 0;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line-soft);
+      line-height: 1.75;
+      text-align: left;
+    }
+
+    .traffic-rows p:last-child {
+      border-bottom: none;
+    }
+
+    .traffic-rows strong {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      line-height: 1.83;
+      color: var(--gold);
+    }
+
+    .parking-lines {
+      font-size: 12.5px;
+      line-height: 1.95;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    .parking-lines p {
+      margin: 0;
+    }
+
+    .parking-lines .parking-free {
+      margin-top: 6px;
+      color: var(--gold);
+    }
+
     /* ══ 계좌 아코디언 ══ */
     .acc-group {
       margin-bottom: 9px;
@@ -2382,9 +2445,26 @@
         <a href="tmap://route?goalname=%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%98%81%EB%93%B1%ED%8F%AC&amp;goalx=126.8987811&amp;goaly=37.5267168" class="btn-outline">티맵</a>
       </div>
 
+      <div class="traffic-guide">
+        <h3 class="traffic-heading">교통 안내</h3>
+        <div class="traffic-rows">
+          <p><strong>지하철</strong><span>2·5호선 영등포구청역 4번 출구 도보 5분 (영등포경찰서 방면)</span></p>
+          <p><strong>버스</strong><span>70-3, 5620, 6631, 6637, 7612, 영등포02, 영등포12</span></p>
+          <p><strong>자가용</strong><span>[더컨벤션 영등포] 또는 [국회대로38길 2] 검색</span></p>
+        </div>
+      </div>
+
+      <div class="traffic-guide">
+        <h3 class="traffic-heading">주차 안내</h3>
+        <div class="parking-lines">
+          <p>더컨벤션 영등포 지하 주차장 1·2층</p>
+          <p>더컨벤션 영등포 맞은편 공영주차장</p>
+          <p>삼성생명보험 영등포지점 (서울 영등포구 국회대로 559) 이용 가능</p>
+          <p class="parking-free">(2시간 무료)</p>
+        </div>
+      </div>
+
       <div class="traffic-list">
-        <p><strong>Subway</strong>2·5호선 영등포구청역 4번 출구 도보 약 5분<br/>5호선 영등포시장역 2번 출구 도보 약 7분</p>
-        <p><strong>Parking</strong>더컨벤션 영등포 건물 내 주차 이용 가능</p>
         <p><strong>Contact</strong><a href="tel:0264265000" style="color:var(--accent);text-decoration:none;font-weight:600;">02-6426-5000</a></p>
       </div>
     </section>
