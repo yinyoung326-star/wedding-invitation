@@ -283,6 +283,7 @@
       inset: 0;
       z-index: 39;
       pointer-events: none;
+      display: none; /* 사진 본연의 색·선명도를 위해 전역 필름 비네트 오버레이 제거 */
       background:
         /* 가장자리로 갈수록 어두워지는 필름 비네트 */
         radial-gradient(120% 76% at 50% 34%, rgba(96, 68, 40, 0) 40%, rgba(108, 74, 42, 0.07) 70%, rgba(72, 45, 21, 0.16) 100%),
@@ -301,6 +302,7 @@
       inset: 0;
       z-index: 40;
       pointer-events: none;
+      display: none; /* 사진 위에 얹히던 전역 필름 그레인 오버레이 제거 */
       background-image: var(--grain-coarse), var(--grain-mid), var(--grain-fine);
       background-size: 300px 300px, 180px 180px, 110px 110px;
       opacity: var(--grain);
@@ -649,8 +651,8 @@
       object-fit: cover;
       object-position: 50% 50%;
       display: block;
-      /* 사진 본연의 초록과 햇빛 플레어를 살리는 자연스러운 필름 대비감 */
-      filter: contrast(1.06) saturate(0.95) brightness(0.99);
+      /* 사진 원본 그대로 — 필름 색 보정 필터 없음 */
+      filter: none;
     }
 
     .poster-art {
@@ -707,6 +709,7 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
+      display: none; /* 사진 위 필름 톤(비네트·빛 번짐) 오버레이 제거 */
       background:
         radial-gradient(58% 30% at 84% 10%, rgba(255, 224, 176, 0.13), transparent 70%),
         radial-gradient(120% 62% at 50% 44%, transparent 55%, rgba(16, 12, 8, 0.20) 100%);
@@ -719,7 +722,7 @@
       pointer-events: none;
       background-image: var(--grain-img);
       background-size: 160px 160px;
-      opacity: 0.16;
+      opacity: 0;
       mix-blend-mode: overlay;
     }
 
@@ -1424,7 +1427,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: saturate(0.9) contrast(1.04) sepia(0.05);
+      filter: none;
     }
 
     .gallery-empty {
@@ -1484,6 +1487,7 @@
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
+      filter: none;
       border-radius: 2px;
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
     }
@@ -2211,6 +2215,7 @@
       inset: -1px 0;
       z-index: 2;
       pointer-events: none;
+      display: none; /* 사진 위 필름 빛 번짐 오버레이 제거 */
       mix-blend-mode: screen;
       opacity: var(--leak-opacity, 1);
       background:
