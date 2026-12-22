@@ -1598,7 +1598,10 @@
 
     /* ══ 교통·주차 안내 ══ */
     .traffic-rows {
-      border-top: 1px solid var(--line-soft);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 8px 16px;
       font-size: 12px;
       color: var(--ink-muted);
     }
@@ -2160,7 +2163,8 @@
     .family-card,
     .cal-box,
     .gallery-empty,
-    .acc-group {
+    .acc-group,
+    .traffic-rows {
       border: 1px solid var(--card-edge);
       background-color: var(--surface);
       background-image: var(--card-sheen);
