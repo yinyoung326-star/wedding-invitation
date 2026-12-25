@@ -1789,12 +1789,6 @@
       pointer-events: none;
     }
 
-    .gb-form-row {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 10px;
-    }
-
     .gb-field {
       display: block;
       min-width: 0;
@@ -1916,6 +1910,9 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 10px;
+    }
+
+    .gb-card.has-del .gb-card-head {
       padding-right: 48px;
     }
 
@@ -2462,22 +2459,16 @@
       <p class="gb-lead">저희 두 사람에게 따뜻한 마음을 남겨 주세요.</p>
 
       <form class="gb-form" id="gbForm" autocomplete="off" novalidate>
-        <div class="gb-form-row">
-          <label class="gb-field">
-            <span class="gb-label">성함</span>
-            <input type="text" id="gbName" name="name" maxlength="20" placeholder="성함" required />
-          </label>
-          <label class="gb-field">
-            <span class="gb-label">비밀번호</span>
-            <input type="password" id="gbPw" name="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="숫자 4자리" required />
-          </label>
-        </div>
+        <label class="gb-field">
+          <span class="gb-label">성함</span>
+          <input type="text" id="gbName" name="name" maxlength="20" placeholder="성함" required />
+        </label>
         <label class="gb-field">
           <span class="gb-label">축하 메시지</span>
           <textarea id="gbMessage" name="message" maxlength="300" placeholder="축하의 마음을 적어 주세요" required></textarea>
         </label>
         <button type="submit" class="btn-primary gb-submit" id="gbSubmit">마음 남기기</button>
-        <p class="gb-hint" id="gbHint">비밀번호는 글을 지울 때만 쓰여요.</p>
+        <p class="gb-hint" id="gbHint"></p>
       </form>
 
       <div class="gb-count" id="gbCount"></div>
@@ -3219,13 +3210,12 @@
       // 청첩장(Vercel)은 서버 API, 미니앱은 이 기기의 localStorage 를 씁니다.
       const REMOTE = true;
       const STORE_KEY = "inv_guestbook";
-      const DEFAULT_HINT = "비밀번호는 글을 지울 때만 쓰여요.";
+      const DEFAULT_HINT = "";
 
       const form = document.getElementById("gbForm");
       const listEl = document.getElementById("gbList");
       const countEl = document.getElementById("gbCount");
       const nameEl = document.getElementById("gbName");
-      const pwEl = document.getElementById("gbPw");
       const msgEl = document.getElementById("gbMessage");
       const hintEl = document.getElementById("gbHint");
       const submitEl = document.getElementById("gbSubmit");
@@ -3293,8 +3283,7 @@
             id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
             name: payload.name,
             message: payload.message,
-            createdAt: new Date().toISOString(),
-            pw: payload.password
+            createdAt: new Date().toISOString()
           };
           const all = readLocal();
           all.push(entry);
@@ -3381,6 +3370,17 @@
         const msg = document.createElement("p");
         msg.className = "gb-msg";
         msg.textContent = entry.message || "";
+
+        card.appendChild(head);
+        card.appendChild(msg);
+
+        /* 비밀번호를 남긴 기존 글에만 삭제 버튼을 보여 줍니다. */
+        const hasPassword = REMOTE
+          ? entry.hasPassword === true
+          : /^[0-9]{4}$/.test(String(entry.pw || ""));
+        if (!hasPassword) return card;
+
+        card.classList.add("has-del");
 
         const delBtn = document.createElement("button");
         delBtn.type = "button";
@@ -3475,32 +3475,20 @@
           }
         });
 
-        card.appendChild(head);
-        card.appendChild(msg);
         card.appendChild(box);
         card.appendChild(delBtn);
         return card;
       }
 
       /* ── 등록 ── */
-      pwEl.addEventListener("input", function () {
-        pwEl.value = pwEl.value.replace(/[^0-9]/g, "").slice(0, 4);
-      });
-
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
         const name = nameEl.value.trim().replace(/\s+/g, " ");
         const message = msgEl.value.replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
-        const password = pwEl.value.replace(/[^0-9]/g, "");
 
         if (!name) {
           setHint("성함을 적어 주세요.", true);
           nameEl.focus();
-          return;
-        }
-        if (!/^[0-9]{4}$/.test(password)) {
-          setHint("비밀번호는 숫자 4자리로 정해 주세요.", true);
-          pwEl.focus();
           return;
         }
         if (!message) {
@@ -3513,7 +3501,7 @@
         submitEl.textContent = "남기는 중…";
         setHint(DEFAULT_HINT);
 
-        createEntry({ name: name, password: password, message: message })
+        createEntry({ name: name, message: message })
           .then(function (result) {
             if (!result.ok) {
               setHint(result.error || "등록하지 못했어요. 잠시 후 다시 시도해 주세요.", true);
