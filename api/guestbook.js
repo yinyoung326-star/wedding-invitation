@@ -1,12 +1,15 @@
 /**
  * 모바일 청첩장 방명록 API
  *
- *   GET    /api/guestbook   → { ok, entries: [{ id, name, message, createdAt }], count }
- *   POST   /api/guestbook   → { name, password, message } → { ok, entry, entries, count }
+ *   GET    /api/guestbook   → { ok, entries: [{ id, name, message, createdAt, hasPassword }], count }
+ *   POST   /api/guestbook   → { name, message } → { ok, entry, entries, count }
  *   DELETE /api/guestbook   → { id, password } → { ok, entries, count }
  *
  * 하객이 남긴 글은 Vercel Blob(비공개 저장소)의 guestbook/entries.json 한 곳에 모아 둡니다.
- * 비밀번호는 글마다 다른 salt 로 scrypt 해시해서 저장하고, 응답에는 절대 넣지 않습니다.
+ * 지금은 비밀번호 없이 글을 남깁니다. 예전에 4자리 비밀번호를 함께 받아 두었던 글이 있어,
+ * 그런 글은 salt + scrypt 해시를 그대로 보관해 비밀번호로 지울 수 있게 호환을 유지합니다.
+ * (POST 에 예전 클라이언트가 password 를 보내 오면 숫자 4자리일 때만 해시로 함께 저장합니다.)
+ * 비밀번호 해시는 응답에는 절대 넣지 않고, hasPassword 불리언만 알려 줍니다.
  */
 
 const crypto = require("node:crypto");
@@ -85,12 +88,23 @@ function isAdminKey(key) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+function hasStoredPassword(entry) {
+  return !!(
+    entry &&
+    typeof entry.hash === "string" &&
+    entry.hash.length > 0 &&
+    typeof entry.salt === "string" &&
+    entry.salt.length > 0
+  );
+}
+
 function publicEntry(entry) {
   return {
     id: entry.id,
     name: entry.name,
     message: entry.message,
-    createdAt: entry.createdAt
+    createdAt: entry.createdAt,
+    hasPassword: hasStoredPassword(entry)
   };
 }
 
@@ -209,7 +223,6 @@ module.exports = async function handler(req, res) {
       const password = typeof body.password === "string" ? body.password.trim() : "";
 
       if (!name) return fail(res, 400, "성함을 적어 주세요.");
-      if (!PASSWORD_PATTERN.test(password)) return fail(res, 400, "비밀번호는 숫자 4자리로 정해 주세요.");
       if (!message) return fail(res, 400, "축하 메시지를 적어 주세요.");
 
       const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
@@ -217,15 +230,18 @@ module.exports = async function handler(req, res) {
         return fail(res, 429, "잠시 뒤에 다시 남겨 주세요.");
       }
 
-      const salt = crypto.randomBytes(8).toString("hex");
       const entry = {
         id: crypto.randomUUID(),
         name,
         message,
-        createdAt: new Date().toISOString(),
-        salt,
-        hash: hashPassword(password, salt)
+        createdAt: new Date().toISOString()
       };
+      /* 예전 화면에서 비밀번호 4자리를 함께 보내 온 경우에만 해시로 남겨 둡니다. */
+      if (PASSWORD_PATTERN.test(password)) {
+        const salt = crypto.randomBytes(8).toString("hex");
+        entry.salt = salt;
+        entry.hash = hashPassword(password, salt);
+      }
 
       const { entries, result } = await updateEntries(
         (list) => {
@@ -256,13 +272,17 @@ module.exports = async function handler(req, res) {
         (list) => {
           const index = list.findIndex((item) => item.id === id);
           if (index < 0) return { next: null, result: "missing" };
-          if (!adminOk && !isPasswordMatch(password, list[index])) return { next: null, result: "auth" };
+          if (!adminOk) {
+            if (!hasStoredPassword(list[index])) return { next: null, result: "nopass" };
+            if (!isPasswordMatch(password, list[index])) return { next: null, result: "auth" };
+          }
           list.splice(index, 1);
           return { next: list, result: "ok" };
         },
         (after) => !after.some((item) => item.id === id)
       );
 
+      if (result === "nopass") return fail(res, 403, "비밀번호 없이 남긴 글은 지울 수 없어요. 신랑·신부에게 알려 주세요.");
       if (result === "auth") return fail(res, 403, "비밀번호가 맞지 않아요.");
       if (result === "missing") return fail(res, 404, "이미 지워진 글이에요.");
 
