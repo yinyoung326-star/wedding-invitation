@@ -2235,6 +2235,76 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* ══ 공유하기 · 링크 복사 — 방명록 아래, 푸터 위 ══ */
+    .share-block {
+      padding: 0 26px;
+      text-align: center;
+    }
+
+    .share-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex: 0 1 148px;
+      min-height: 44px;
+      padding: 10px 16px;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.09em;
+      text-indent: 0.09em;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+
+    .share-btn svg {
+      width: 15px;
+      height: 15px;
+      flex: none;
+      color: var(--gold);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (hover: hover) {
+      .share-btn:hover {
+        border-color: var(--gold);
+        background: var(--accent-soft);
+        color: var(--gold);
+      }
+    }
+
+    .share-btn:focus-visible {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .share-btn:active {
+      transform: translateY(1px) scale(0.98);
+      background: var(--accent-soft);
+    }
+
     /* ══════════════════════════════════════════════════════════
        35mm 필름 롤 — 포스터 아래 본문 전체가 한 롤의 필름처럼
        ══════════════════════════════════════════════════════════ */
@@ -2578,6 +2648,20 @@
       <div class="gb-count" id="gbCount"></div>
       <ul class="gb-list" id="gbList" aria-live="polite"></ul>
     </section>
+
+    <!-- ══ 공유하기 · 링크 복사 ══ -->
+    <div class="share-block" id="shareBlock">
+      <div class="share-buttons">
+        <button type="button" class="share-btn" id="shareBtn" aria-label="이 청첩장 공유하기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"/><path d="M8.5 7.5 12 4l3.5 3.5"/><path d="M5.5 12.5v5.5A1.5 1.5 0 0 0 7 19.5h10a1.5 1.5 0 0 0 1.5-1.5v-5.5"/></svg>
+          <span>공유하기</span>
+        </button>
+        <button type="button" class="share-btn" id="copyLinkBtn" aria-label="청첩장 링크 복사">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 13.5a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1.5 1.5"/><path d="M13.5 10.5a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1.5-1.5"/></svg>
+          <span>링크 복사</span>
+        </button>
+      </div>
+    </div>
 
     <div class="footer-note">
       <div class="fn-names">MINSEOK &amp; INYOUNG</div>
@@ -3693,6 +3777,83 @@
       });
 
       loadEntries();
+    })();
+
+    /* ══ 공유하기 · 링크 복사 — 방명록 아래 버튼 ══
+       공유 URL은 라이브 주소로 고정한다(?edit=1 같은 쿼리가 따라가지 않도록). */
+    (function shareInit() {
+      const SHARE_URL = "https://minseok-inyoung.vercel.app";
+      const SHARE_TITLE = "김민석 ♥ 양인영 결혼합니다";
+      const SHARE_TEXT = "2027년 2월 13일 토요일 오전 11시 · 더컨벤션 영등포";
+      const shareBtn = document.getElementById("shareBtn");
+      const copyBtn = document.getElementById("copyLinkBtn");
+      if (!shareBtn || !copyBtn) return;
+
+      function legacyCopy(text) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.setAttribute("aria-hidden", "true");
+        area.style.position = "fixed";
+        area.style.top = "-1000px";
+        area.style.left = "0";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+
+        let ok = false;
+        try {
+          area.focus();
+          area.select();
+          area.setSelectionRange(0, text.length);
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      function copyLink() {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(SHARE_URL).then(
+              function () { return true; },
+              function () { return legacyCopy(SHARE_URL); }
+            );
+          }
+        } catch (err) { /* 아래 fallback */ }
+        return Promise.resolve(legacyCopy(SHARE_URL));
+      }
+
+      function fallbackCopy() {
+        copyLink().then(function (ok) {
+          showToast(ok ? "링크가 복사됐어요" : "복사가 안 됐어요. 주소를 길게 눌러 복사해 주세요");
+        });
+      }
+
+      copyBtn.addEventListener("click", function () {
+        copyLink().then(function (ok) {
+          showToast(ok ? "링크가 복사됐어요" : "복사가 안 됐어요. 주소를 길게 눌러 복사해 주세요");
+        });
+      });
+
+      shareBtn.addEventListener("click", function () {
+        if (typeof navigator.share === "function") {
+          try {
+            const p = navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL });
+            if (p && typeof p.catch === "function") {
+              p.catch(function (err) {
+                if (err && err.name === "AbortError") return; /* 사용자가 닫으면 조용히 */
+                fallbackCopy();
+              });
+            }
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        fallbackCopy();
+      });
     })();
 
     renderDday();
