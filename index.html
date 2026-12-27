@@ -3814,15 +3814,18 @@
       }
 
       function copyLink() {
+        /* 앱 화면(웹뷰)에서는 navigator.clipboard 가 막혀 있어 execCommand 를 먼저 쓰고,
+           이어서 clipboard API, 둘 다 안 되면 실패로 알린다. */
+        if (legacyCopy(SHARE_URL)) return Promise.resolve(true);
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             return navigator.clipboard.writeText(SHARE_URL).then(
               function () { return true; },
-              function () { return legacyCopy(SHARE_URL); }
+              function () { return false; }
             );
           }
-        } catch (err) { /* 아래 fallback */ }
-        return Promise.resolve(legacyCopy(SHARE_URL));
+        } catch (err) { /* 아래에서 실패로 처리 */ }
+        return Promise.resolve(false);
       }
 
       function fallbackCopy() {
