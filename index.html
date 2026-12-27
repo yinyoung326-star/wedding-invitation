@@ -1759,32 +1759,24 @@
       line-height: 1.9;
       letter-spacing: 0.02em;
       color: var(--ink-muted);
-      margin: -8px 0 24px;
+      margin: -10px 0 22px;
     }
 
+    /* 무거운 이중 테두리 대신, 모서리를 둥글게 깎은 가벼운 편지지 */
     .gb-form {
       position: relative;
       border: 1px solid var(--line-soft);
-      background: var(--surface);
-      padding: 18px 16px 16px;
+      border-radius: 14px;
+      background: var(--card-sheen), var(--surface);
+      padding: 20px 16px 18px;
       margin-bottom: 26px;
       box-shadow: var(--card-shadow);
-    }
-
-    /* 필름 프레임처럼 한 겹 안쪽에 얇은 테두리 */
-    .gb-form::after {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 1px solid var(--line-soft);
-      opacity: 0.5;
-      pointer-events: none;
     }
 
     .gb-field {
       display: block;
       min-width: 0;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .gb-label {
@@ -1795,7 +1787,7 @@
       text-indent: 0.24em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
 
     .gb-field input,
@@ -1803,10 +1795,10 @@
       display: block;
       width: 100%;
       box-sizing: border-box;
-      padding: 10px 11px;
+      padding: 12px 13px;
       border: 1px solid var(--line-soft);
-      border-radius: var(--radius);
-      background: var(--surface-soft);
+      border-radius: 11px;
+      background: var(--accent-soft);
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 13px;
@@ -1814,32 +1806,119 @@
       letter-spacing: 0.01em;
       -webkit-appearance: none;
       appearance: none;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
 
     .gb-field textarea {
       resize: none;
-      min-height: 92px;
+      min-height: 112px;
+      padding: 14px;
+      border-radius: 12px;
       font-family: var(--font-serif);
-      font-size: 13.5px;
-      line-height: 1.95;
+      font-size: 14px;
+      line-height: 2;
     }
 
     .gb-field input::placeholder,
     .gb-field textarea::placeholder {
       color: var(--ink-faint);
-      opacity: 0.8;
+      opacity: 0.92;
     }
 
     .gb-field input:focus,
     .gb-field textarea:focus {
       outline: none;
       border-color: var(--gold);
-      background: var(--surface);
+      background: var(--surface-soft);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
+    /* ── 한 번 눌러 바로 쓰는 빠른 문구 칩 ── */
+    .gb-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 2px 0 14px;
+    }
+
+    .gb-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 8px 14px;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+
+    @media (hover: hover) {
+      .gb-chip:hover {
+        border-color: var(--gold);
+        background: var(--accent-soft);
+        color: var(--ink);
+      }
+    }
+
+    .gb-chip:focus-visible {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .gb-chip:active {
+      transform: translateY(1px) scale(0.98);
+      background: var(--accent-soft);
+    }
+
+    /* 누른 칩은 골드 테두리·글자로 살짝 선택된 느낌만 남긴다 */
+    .gb-chip.is-on {
+      border-color: var(--gold);
+      background: var(--accent-soft);
+      color: var(--gold);
+    }
+
+    /* 크림빛 알약 버튼, 살짝 깊이감과 누르는 피드백 */
     .gb-submit {
-      margin-top: 2px;
-      letter-spacing: 0.06em;
+      margin-top: 4px;
+      min-height: 46px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.05) 100%), var(--ink);
+      color: var(--bg);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-indent: 0.08em;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+
+    @media (hover: hover) {
+      .gb-submit:not(:disabled):hover {
+        filter: brightness(1.04);
+      }
+    }
+
+    .gb-submit:not(:disabled):active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), inset 0 2px 4px rgba(0, 0, 0, 0.14);
+      filter: brightness(0.97);
     }
 
     .gb-submit:disabled {
@@ -1861,14 +1940,31 @@
       color: var(--accent);
     }
 
+    /* 마음 N개 — 양옆 짧은 선과 함께 가운데 은은하게 */
     .gb-count {
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       font-family: var(--font-sans);
       font-size: 10.5px;
-      letter-spacing: 0.12em;
-      text-indent: 0.12em;
+      letter-spacing: 0.14em;
       color: var(--ink-faint);
-      margin-bottom: 12px;
+      margin: 0 0 14px;
+    }
+
+    .gb-count::before,
+    .gb-count::after {
+      content: "";
+      flex: none;
+      width: 18px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.4;
+    }
+
+    .gb-count:empty {
+      display: none;
     }
 
     .gb-list {
@@ -1876,74 +1972,82 @@
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 10px;
+      gap: 12px;
     }
 
+    /* 감성 엽서·쪽지 카드 */
     .gb-card {
       position: relative;
       border: 1px solid var(--line-soft);
-      background: var(--surface);
-      padding: 14px 14px 13px 16px;
+      border-radius: 14px;
+      background: var(--card-sheen), var(--surface);
+      padding: 18px 18px 15px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
     }
 
-    .gb-card::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 12px;
-      bottom: 12px;
-      width: 1px;
-      background: var(--gold);
+    .gb-mark {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      line-height: 0.9;
+      height: 24px;
+      color: var(--gold);
       opacity: 0.5;
+      text-align: center;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
-    .gb-card-head {
+    .gb-msg {
+      margin: 4px 0 0;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      line-height: 2.05;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
+    }
+
+    .gb-foot {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 10px;
-    }
-
-    .gb-card.has-del .gb-card-head {
-      padding-right: 48px;
+      margin-top: 16px;
+      padding-top: 11px;
+      border-top: 1px solid var(--line-soft);
     }
 
     .gb-name {
+      min-width: 0;
       font-family: var(--font-serif);
-      font-size: 13.5px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.03em;
-      color: var(--ink);
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      text-align: left;
       overflow-wrap: anywhere;
     }
 
     .gb-date {
       flex: none;
       font-family: var(--font-caps);
-      font-size: 8px;
-      letter-spacing: 0.16em;
+      font-size: 8.5px;
+      letter-spacing: 0.14em;
       color: var(--ink-faint);
       white-space: nowrap;
     }
 
-    .gb-msg {
-      margin: 8px 0 0;
-      font-family: var(--font-serif);
-      font-size: 13px;
-      line-height: 1.95;
-      letter-spacing: 0.01em;
-      color: var(--ink-muted);
-      white-space: pre-line;
-      overflow-wrap: anywhere;
-    }
-
     .gb-del {
       position: absolute;
-      top: 8px;
+      top: 6px;
       right: 6px;
       border: none;
       background: none;
-      padding: 6px 7px;
+      padding: 8px 9px;
       font-family: var(--font-caps);
       font-size: 8.5px;
       letter-spacing: 0.12em;
@@ -1963,9 +2067,10 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      margin-top: 12px;
-      padding-top: 11px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--line-soft);
+      text-align: left;
     }
 
     .gb-del-box[hidden] {
@@ -1976,10 +2081,10 @@
       flex: 1 1 96px;
       min-width: 0;
       box-sizing: border-box;
-      padding: 8px 9px;
+      padding: 9px 12px;
       border: 1px solid var(--line-soft);
-      border-radius: var(--radius);
-      background: var(--surface-soft);
+      border-radius: 10px;
+      background: var(--accent-soft);
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 12px;
@@ -1996,9 +2101,9 @@
     .gb-del-ok,
     .gb-del-cancel {
       border: 1px solid var(--line);
-      border-radius: var(--radius);
+      border-radius: 999px;
       background: transparent;
-      padding: 8px 11px;
+      padding: 9px 13px;
       font-family: var(--font-sans);
       font-size: 11px;
       color: var(--ink);
@@ -2031,7 +2136,8 @@
 
     .gb-empty {
       border: 1px dashed var(--line);
-      padding: 26px 18px;
+      border-radius: 14px;
+      padding: 30px 18px;
       text-align: center;
       font-family: var(--font-serif);
       font-size: 12.5px;
@@ -2448,16 +2554,22 @@
     <section id="guestbook">
       <div class="sec-kicker">Guestbook</div>
       <h2 class="sec-title">축하의 한마디</h2>
-      <p class="gb-lead">저희 두 사람에게 따뜻한 마음을 남겨 주세요.</p>
+      <p class="gb-lead">짧은 인사도 저희에겐 오래 남아요.</p>
 
       <form class="gb-form" id="gbForm" autocomplete="off" novalidate>
         <label class="gb-field">
           <span class="gb-label">성함</span>
-          <input type="text" id="gbName" name="name" maxlength="20" placeholder="성함" required />
+          <input type="text" id="gbName" name="name" maxlength="20" placeholder="이름 (닉네임도 괜찮아요)" required />
         </label>
+        <div class="gb-chips" id="gbChips" role="group" aria-label="빠른 축하 문구">
+          <button type="button" class="gb-chip" data-text="결혼 진심으로 축하해!" aria-pressed="false">결혼 진심으로 축하해!</button>
+          <button type="button" class="gb-chip" data-text="오래오래 행복하게 살아" aria-pressed="false">오래오래 행복하게 살아</button>
+          <button type="button" class="gb-chip" data-text="2월 13일에 만나요" aria-pressed="false">2월 13일에 만나요</button>
+          <button type="button" class="gb-chip" data-text="예쁜 부부가 되길 응원해요" aria-pressed="false">예쁜 부부가 되길 응원해요</button>
+        </div>
         <label class="gb-field">
           <span class="gb-label">축하 메시지</span>
-          <textarea id="gbMessage" name="message" maxlength="300" placeholder="축하의 마음을 적어 주세요" required></textarea>
+          <textarea id="gbMessage" name="message" maxlength="300" placeholder="따뜻한 한마디를 남겨 주세요" required></textarea>
         </label>
         <button type="submit" class="btn-primary gb-submit" id="gbSubmit">마음 남기기</button>
         <p class="gb-hint" id="gbHint"></p>
@@ -3211,8 +3323,67 @@
       const msgEl = document.getElementById("gbMessage");
       const hintEl = document.getElementById("gbHint");
       const submitEl = document.getElementById("gbSubmit");
+      const chipsEl = document.getElementById("gbChips");
 
       let entries = [];
+      const chipEls = chipsEl ? Array.prototype.slice.call(chipsEl.querySelectorAll(".gb-chip")) : [];
+
+      /* ── 빠른 문구 칩: 누르면 축하 메시지 칸에 바로 들어가고, 다시 누르면 그 줄만 빠진다 ── */
+      function chipLines(text) {
+        return String(text || "")
+          .replace(/\r\n?/g, "\n")
+          .split("\n")
+          .map(function (line) { return line.trim(); });
+      }
+
+      function syncChips() {
+        if (!chipEls.length) return;
+        const lines = chipLines(msgEl.value);
+        chipEls.forEach(function (btn) {
+          const text = btn.getAttribute("data-text") || "";
+          const on = lines.indexOf(text) !== -1;
+          btn.classList.toggle("is-on", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+
+      function applyChip(text) {
+        const line = String(text || "").trim();
+        if (!line) return;
+        const lines = chipLines(msgEl.value);
+        let next;
+        if (lines.indexOf(line) !== -1) {
+          next = lines
+            .filter(function (l) { return l !== line; })
+            .join("\n")
+            .replace(/\n{3,}/g, "\n\n")
+            .trim();
+        } else {
+          const base = msgEl.value.replace(/\r\n?/g, "\n").replace(/\s+$/, "");
+          next = base ? base + "\n" + line : line;
+          if (msgEl.maxLength > 0 && next.length > msgEl.maxLength) {
+            next = next.slice(0, msgEl.maxLength).replace(/\s+$/, "");
+          }
+        }
+        msgEl.value = next;
+        syncChips();
+        msgEl.focus();
+        try {
+          const end = msgEl.value.length;
+          msgEl.setSelectionRange(end, end);
+        } catch (err) {
+          /* 커서 이동은 지원되는 환경에서만 */
+        }
+        if (hintEl.classList.contains("is-error")) setHint(DEFAULT_HINT, false);
+      }
+
+      chipEls.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyChip(btn.getAttribute("data-text"));
+        });
+      });
+
+      msgEl.addEventListener("input", syncChips);
 
       function setHint(text, isError) {
         hintEl.textContent = text;
@@ -3348,23 +3519,31 @@
         const card = document.createElement("li");
         card.className = "gb-card";
 
-        const head = document.createElement("div");
-        head.className = "gb-card-head";
-        const name = document.createElement("span");
-        name.className = "gb-name";
-        name.textContent = entry.name || "";
-        const date = document.createElement("span");
-        date.className = "gb-date";
-        date.textContent = formatDate(entry.createdAt);
-        head.appendChild(name);
-        head.appendChild(date);
+        /* 상단에 은은한 장식 따옴표 */
+        const mark = document.createElement("span");
+        mark.className = "gb-mark";
+        mark.setAttribute("aria-hidden", "true");
+        mark.textContent = "\u201C";
 
         const msg = document.createElement("p");
         msg.className = "gb-msg";
         msg.textContent = entry.message || "";
 
-        card.appendChild(head);
+        /* 엽서 아래 서명처럼 — 작성자(왼쪽) · 날짜(오른쪽) */
+        const foot = document.createElement("div");
+        foot.className = "gb-foot";
+        const name = document.createElement("span");
+        name.className = "gb-name";
+        name.textContent = "\u2014 " + (entry.name || "");
+        const date = document.createElement("span");
+        date.className = "gb-date";
+        date.textContent = formatDate(entry.createdAt);
+        foot.appendChild(name);
+        foot.appendChild(date);
+
+        card.appendChild(mark);
         card.appendChild(msg);
+        card.appendChild(foot);
 
         /* 비밀번호를 남긴 기존 글에만 삭제 버튼을 보여 줍니다. */
         const hasPassword = REMOTE
@@ -3500,6 +3679,7 @@
               return;
             }
             form.reset();
+            syncChips();
             setHint("축하의 마음이 남겨졌어요.");
             render();
           })
