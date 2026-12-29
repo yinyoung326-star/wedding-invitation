@@ -2373,6 +2373,70 @@
     }
 
   </style>
+
+  <!-- ══ 익명 방문 통계 (화면에는 아무것도 보이지 않음) ══
+       Vercel Web Analytics — 익명 페이지뷰·리퍼러·국가·기기 (쿠키 없음) -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    /* ── 익명 유입경로 기록 (?from=… / ?utm_source=…) ──
+       1) 주소에 붙은 꼬리표를 읽어 /api/track 으로 익명 카운트만 보냅니다.
+       2) 주소창에서는 from·utm_source 두 파라미터만 바로 지웁니다.
+          ?edit=1 같은 다른 파라미터와 #해시는 그대로 둡니다.
+       3) 주인용 편집 화면(?edit=1 · ?edit=true · #edit)은 방문 통계에 넣지 않습니다. */
+    (function trackVisit() {
+      try {
+        var params = new URLSearchParams(location.search);
+        var tag = (params.get("from") || params.get("utm_source") || "").trim();
+        var removable = ["from", "utm_source"];
+        var changed = false;
+        for (var i = 0; i < removable.length; i += 1) {
+          if (params.has(removable[i])) { params.delete(removable[i]); changed = true; }
+        }
+        if (changed) {
+          var qs = params.toString();
+          history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+        }
+
+        var editParam = params.get("edit");
+        var editMode = editParam === "1" || editParam === "true" || location.hash === "#edit";
+        if (editMode) return;
+
+        var ref = "";
+        try {
+          if (document.referrer) {
+            var refUrl = new URL(document.referrer);
+            if (refUrl.host !== location.host) ref = refUrl.hostname;
+          }
+        } catch (err) { ref = ""; }
+
+        var device = (function () {
+          var ua = navigator.userAgent || "";
+          if (/iPad|Tablet/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "tablet";
+          if (/Mobi|iPhone|iPod|Android/i.test(ua)) return "mobile";
+          return "desktop";
+        })();
+
+        var payload = JSON.stringify({ s: tag.slice(0, 40), r: ref.slice(0, 80), d: device });
+        if (navigator.sendBeacon) {
+          try {
+            var blob = new Blob([payload], { type: "application/json" });
+            if (navigator.sendBeacon("/api/track", blob)) return;
+          } catch (err) { /* 아래 fetch 로 */ }
+        }
+        fetch("/api/track", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+          keepalive: true
+        }).catch(function () {});
+      } catch (err) {
+        /* 통계 기록이 실패해도 청첩장 화면에는 아무 영향이 없습니다. */
+      }
+    })();
+  </script>
 </head>
 <body>
   <div class="page-wrap">
