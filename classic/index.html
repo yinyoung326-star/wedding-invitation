@@ -87,20 +87,38 @@
     input, textarea, select, .acc-num, .acc-owner, .venue-addr, .venue-name,
     .traffic-rows, .poem-box, .greeting-text, .family-card { user-select: text; -webkit-user-select: text; }
 
-    /* ══ 글자 크기 조절 막대 (우측 상단 고정) ══ */
+    /* ══ 글자 크기 조절 막대 — 스크롤해도 화면 맨 위에 붙어 있는 밝은 상단 바 ══ */
     .fs-bar {
-      position: fixed;
-      top: calc(10px + env(safe-area-inset-top));
-      right: max(10px, calc((100vw - 440px) / 2 + 10px));
+      position: sticky;
+      top: 0;
       z-index: 110;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+      background: rgba(250, 247, 242, 0.97);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .fs-label {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .fs-group {
       display: inline-flex;
       align-items: center;
       gap: 2px;
-      padding: 4px;
-      background: rgba(255, 255, 255, 0.97);
+      padding: 3px;
+      background: var(--card);
       border: 1px solid var(--line-strong);
       border-radius: 999px;
-      box-shadow: 0 4px 14px rgba(50, 36, 18, 0.14);
+      box-shadow: 0 2px 8px rgba(50, 36, 18, 0.08);
     }
     .fs-btn {
       appearance: none;
@@ -128,7 +146,7 @@
     /* ══ 포스터 히어로 — 밝은 바탕 위 글자 + 원본 그대로의 사진 ══ */
     .poster {
       position: relative;
-      padding-top: calc(68px + env(safe-area-inset-top));
+      padding-top: calc(20px + env(safe-area-inset-top));
       text-align: center;
       background: var(--bg);
     }
@@ -647,14 +665,16 @@
   </script>
 </head>
 <body>
-  <!-- ══ 글자 크기 조절: 가 / 가+ / 가++ ══ -->
-  <div class="fs-bar" role="group" aria-label="글자 크기 조절">
-    <button type="button" class="fs-btn" data-fs="0" aria-pressed="true" aria-label="보통 글자 크기 (100%)" title="보통 크기">가</button>
-    <button type="button" class="fs-btn" data-fs="1" aria-pressed="false" aria-label="글자 크게 (115%)" title="크게 (115%)">가+</button>
-    <button type="button" class="fs-btn" data-fs="2" aria-pressed="false" aria-label="글자 아주 크게 (130%)" title="아주 크게 (130%)">가++</button>
-  </div>
-
   <div class="page-wrap">
+    <!-- ══ 글자 크기 조절 막대: 가 / 가+ / 가++ (스크롤해도 상단에 붙어 있음) ══ -->
+    <div class="fs-bar">
+      <span class="fs-label" id="fsLabel">글자 크기</span>
+      <div class="fs-group" role="group" aria-labelledby="fsLabel">
+        <button type="button" class="fs-btn" data-fs="0" aria-pressed="true" aria-label="보통 글자 크기 (100%)" title="보통 크기">가</button>
+        <button type="button" class="fs-btn" data-fs="1" aria-pressed="false" aria-label="글자 크게 (115%)" title="크게 (115%)">가+</button>
+        <button type="button" class="fs-btn" data-fs="2" aria-pressed="false" aria-label="글자 아주 크게 (130%)" title="아주 크게 (130%)">가++</button>
+      </div>
+    </div>
     <!-- ══ 포스터 히어로 (밝은 바탕) ══ -->
     <section class="poster">
       <div class="poster-inner">
