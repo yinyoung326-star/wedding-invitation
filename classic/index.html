@@ -465,21 +465,23 @@
     .acc-body { display: none; padding: 2px 14px 14px; border-top: 1px solid var(--line); background: var(--card); }
     .acc-body.open { display: block; }
     .acc-list { list-style: none; margin: 0; padding: 0; }
-    .acc-item { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .acc-item { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
     .acc-item:last-child { border-bottom: none; padding-bottom: 6px; }
     .acc-meta { flex: 1 1 auto; min-width: 0; }
-    .acc-num { display: block; font-family: var(--font-sans); font-size: 1.05rem; font-weight: 700; line-height: 1.5; letter-spacing: 0.01em; color: var(--ink); word-break: break-all; }
-    .acc-owner { display: block; margin-top: 2px; font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.02em; color: var(--ink-2); }
+    .acc-num { display: block; font-family: var(--font-sans); line-height: 1.4; color: var(--ink); }
+    .acc-bank { display: block; font-size: 0.9rem; font-weight: 600; line-height: 1.5; letter-spacing: 0.02em; color: var(--ink-2); }
+    .acc-number { display: block; font-size: 1.1rem; font-weight: 700; line-height: 1.4; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .acc-owner { display: block; margin-top: 3px; font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.02em; color: var(--ink-2); }
     .acc-copy {
       flex: 0 0 auto;
       min-height: 44px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       border: 1.5px solid var(--burgundy);
       border-radius: 999px;
       background: var(--burgundy);
       color: #FFFFFF;
       font-family: var(--font-sans);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       letter-spacing: 0.02em;
       cursor: pointer;
@@ -1159,7 +1161,19 @@
         meta.className = "acc-meta";
         const numEl = document.createElement("span");
         numEl.className = "acc-num";
-        numEl.textContent = text;
+        /* 은행명과 계좌번호를 두 줄로 나눠 보여 주어 계좌번호가 중간에서 끊기지 않게 합니다 */
+        if (parts.bank) {
+          const bankEl = document.createElement("span");
+          bankEl.className = "acc-bank";
+          bankEl.textContent = parts.bank;
+          const numLine = document.createElement("span");
+          numLine.className = "acc-number";
+          numLine.textContent = parts.number;
+          numEl.appendChild(bankEl);
+          numEl.appendChild(numLine);
+        } else {
+          numEl.textContent = text;
+        }
         const ownerEl = document.createElement("span");
         ownerEl.className = "acc-owner";
         ownerEl.textContent = acc.owner;
