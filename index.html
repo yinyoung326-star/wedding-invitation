@@ -2,7 +2,7 @@
 <html lang="ko" data-wide data-font="notoserif" data-theme="olive" data-poster-mood="script">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>김민석 ♥ 양인영 결혼합니다</title>
   <meta name="description" content="2027년 2월 13일 토요일 오전 11시 · 더컨벤션 영등포 2층 다이너스티홀" />
   <meta property="og:type" content="website" />
@@ -244,14 +244,32 @@
     html, body {
       margin: 0;
       padding: 0;
-      /* 핀치 줌은 막고, 한 손가락 스크롤/스와이프만 허용 */
-      touch-action: pan-x pan-y;
+      /* 글자 영역의 두 손가락 핀치 줌은 허용(manipulation), 한 손가락 스크롤은 그대로.
+         사진·라이트박스 위에서만 아래 규칙과 blockPinchZoom 스크립트로 핀치 줌을 막는다. */
+      touch-action: manipulation;
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
       line-height: 1.65;
       /* 송명체처럼 굵기가 하나뿐인 글꼴에 가짜 볼드가 붙지 않게 */
       font-synthesis: none;
+    }
+
+    /* ══ 사진·라이트박스 위에서만 두 손가락 핀치 줌 차단 ══
+       글자 영역(본문·제목·계좌·안내)은 핀치 줌 허용, 사진 위에서는 막는다.
+       한 손가락 스크롤과 라이트박스 좌우 스와이프는 그대로 동작한다. */
+    .poster,
+    .poster *,
+    .gallery-grid,
+    .gallery-grid *,
+    .gallery-item,
+    img {
+      touch-action: pan-x pan-y;
+    }
+
+    .lightbox,
+    .lightbox * {
+      touch-action: none;
     }
 
     /* ══ iOS Safari · WKWebView 세로 스크롤 보호 ══
@@ -263,6 +281,12 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
+
+    /* ── 글자 크기 3단계 (가 / 가+ / 가++) ──
+       calc(… * var(--fs))로 정의한 본문 글자만 함께 커지고 사진·여백·레이아웃은 그대로. */
+    html { --fs: 1; }
+    html[data-fs="1"] { --fs: 1.15; }  /* 115% */
+    html[data-fs="2"] { --fs: 1.3; }   /* 130% */
 
     body {
       position: static;
@@ -1191,7 +1215,7 @@
 
     .pm-date {
       font-family: var(--font-num);
-      font-size: 27px;
+      font-size: calc(27px * var(--fs));
       font-weight: 400;
       letter-spacing: 0.11em;
       color: var(--ink);
@@ -1200,7 +1224,7 @@
     .pm-sub {
       margin: 10px 0 0;
       font-family: var(--font-serif);
-      font-size: 13px;
+      font-size: calc(13px * var(--fs));
       line-height: 1.95;
       letter-spacing: 0.03em;
       color: var(--ink-muted);
@@ -1212,7 +1236,7 @@
       padding: 7px 18px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      font-size: 11px;
+      font-size: calc(11px * var(--fs));
       font-weight: 500;
       letter-spacing: 0.16em;
       color: var(--ink-muted);
@@ -1230,7 +1254,7 @@
       justify-content: center;
       gap: 12px;
       font-family: var(--font-caps);
-      font-size: 9.5px;
+      font-size: calc(9.5px * var(--fs));
       font-weight: 400;
       letter-spacing: 0.42em;
       text-indent: 0.42em;
@@ -1250,7 +1274,7 @@
 
     .sec-title {
       font-family: var(--font-display);
-      font-size: 21px;
+      font-size: calc(21px * var(--fs));
       font-weight: 400;
       letter-spacing: 0.1em;
       text-indent: 0.1em;
@@ -1262,7 +1286,7 @@
     /* ══ 시 구절 & 인사말 ══ */
     .poem-box {
       font-family: var(--font-quote);
-      font-size: 14.5px;
+      font-size: calc(14.5px * var(--fs));
       line-height: 2.15;
       letter-spacing: 0.015em;
       color: var(--ink-muted);
@@ -1277,14 +1301,14 @@
     .poem-author {
       display: block;
       margin-top: 14px;
-      font-size: 11px;
+      font-size: calc(11px * var(--fs));
       letter-spacing: 0.1em;
       color: var(--ink-faint);
     }
 
     .greeting-text {
       font-family: var(--font-serif);
-      font-size: 14.5px;
+      font-size: calc(14.5px * var(--fs));
       line-height: 2;
       text-align: center;
       color: var(--ink);
@@ -1298,7 +1322,7 @@
       border-radius: var(--radius);
       padding: 20px 16px;
       text-align: center;
-      font-size: 14px;
+      font-size: calc(14px * var(--fs));
       line-height: 2.1;
       letter-spacing: 0.02em;
     }
@@ -1309,13 +1333,13 @@
 
     .family-card strong {
       font-weight: 400;
-      font-size: 15.5px;
+      font-size: calc(15.5px * var(--fs));
       letter-spacing: 0.05em;
       color: var(--ink);
     }
 
     .family-card .rel {
-      font-size: 12px;
+      font-size: calc(12px * var(--fs));
       color: var(--ink-muted);
       margin: 0 5px;
     }
@@ -1333,7 +1357,7 @@
     .cal-head {
       text-align: center;
       font-family: var(--font-num);
-      font-size: 16px;
+      font-size: calc(16px * var(--fs));
       letter-spacing: 0.16em;
       margin-bottom: 16px;
       color: var(--ink);
@@ -1344,12 +1368,12 @@
       grid-template-columns: repeat(7, 1fr);
       text-align: center;
       row-gap: 9px;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--fs));
     }
 
     .cal-dow {
       font-family: var(--font-caps);
-      font-size: 9.5px;
+      font-size: calc(9.5px * var(--fs));
       font-weight: 400;
       letter-spacing: 0.08em;
       color: var(--ink-faint);
@@ -1367,7 +1391,7 @@
       justify-content: center;
       color: var(--ink-muted);
       font-family: var(--font-num);
-      font-size: 13px;
+      font-size: calc(13px * var(--fs));
     }
 
     .cal-day.wedding {
@@ -1390,7 +1414,7 @@
       border: 1px solid var(--line);
       background: transparent;
       color: var(--ink);
-      font-size: 12px;
+      font-size: calc(12px * var(--fs));
       font-weight: 500;
       letter-spacing: 0.08em;
       text-decoration: none;
@@ -1408,7 +1432,7 @@
       border: none;
       background: var(--ink);
       color: var(--bg);
-      font-size: 13px;
+      font-size: calc(13px * var(--fs));
       font-weight: 500;
       text-decoration: none;
       cursor: pointer;
@@ -1443,7 +1467,7 @@
       border-radius: var(--radius);
       padding: 28px 18px;
       text-align: center;
-      font-size: 13px;
+      font-size: calc(13px * var(--fs));
       line-height: 1.9;
       color: var(--ink-muted);
     }
@@ -1455,7 +1479,7 @@
       border-radius: var(--radius);
       background: transparent;
       border: 1px solid var(--line);
-      font-size: 12px;
+      font-size: calc(12px * var(--fs));
       font-weight: 500;
       letter-spacing: 0.06em;
       color: var(--ink);
@@ -1465,7 +1489,7 @@
     .gallery-hint {
       margin: 12px 0 0;
       text-align: center;
-      font-size: 11px;
+      font-size: calc(11px * var(--fs));
       letter-spacing: 0.04em;
       color: var(--ink-faint);
     }
@@ -1541,7 +1565,7 @@
       right: 0;
       text-align: center;
       font-family: var(--font-caps);
-      font-size: 11px;
+      font-size: calc(11px * var(--fs));
       letter-spacing: 0.18em;
       color: rgba(255, 255, 255, 0.72);
     }
@@ -1556,14 +1580,14 @@
 
     .venue-name {
       font-family: var(--font-display);
-      font-size: 16px;
+      font-size: calc(16px * var(--fs));
       font-weight: 600;
       letter-spacing: 0.02em;
       margin: 0 0 6px;
     }
 
     .venue-addr {
-      font-size: 13px;
+      font-size: calc(13px * var(--fs));
       color: var(--ink-muted);
       margin: 0 0 8px;
     }
@@ -1585,7 +1609,7 @@
     /* 카카오맵 · 네이버지도 · 티맵 세 버튼이 한 줄에 고르게 */
     .map-actions .btn-outline {
       padding: 13px 6px;
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--fs));
       letter-spacing: 0.02em;
       white-space: nowrap;
     }
@@ -1593,13 +1617,13 @@
     /* ══ 교통·주차 안내 ══ */
     .traffic-rows {
       border-top: 1px solid var(--line-soft);
-      font-size: 12px;
+      font-size: calc(12px * var(--fs));
       color: var(--ink-muted);
     }
 
     .traffic-rows p {
       display: grid;
-      grid-template-columns: 40px 1fr;
+      grid-template-columns: minmax(40px, max-content) 1fr;
       column-gap: 10px;
       align-items: start;
       margin: 0;
@@ -1615,7 +1639,7 @@
     }
 
     .traffic-rows strong {
-      font-size: 12px;
+      font-size: calc(12px * var(--fs));
       font-weight: 600;
       letter-spacing: 0.05em;
       line-height: 1.83;
@@ -1643,7 +1667,7 @@
       background: transparent;
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 13.5px;
+      font-size: calc(13.5px * var(--fs));
       font-weight: 500;
       letter-spacing: 0.03em;
       text-align: left;
@@ -1654,7 +1678,7 @@
     }
 
     .acc-btn .acc-mark {
-      font-size: 14px;
+      font-size: calc(14px * var(--fs));
       color: var(--ink-faint);
       transition: transform 0.2s ease;
     }
@@ -1666,7 +1690,7 @@
     .acc-body {
       display: none;
       padding: 4px 16px 16px;
-      font-size: 13px;
+      font-size: calc(13px * var(--fs));
       border-top: 1px solid var(--line-soft);
     }
 
@@ -1709,7 +1733,7 @@
 
     .acc-num {
       display: block;
-      font-size: 13px;
+      font-size: calc(13px * var(--fs));
       line-height: 1.5;
       letter-spacing: 0.01em;
       color: var(--ink);
@@ -1721,7 +1745,7 @@
     .acc-owner {
       display: block;
       margin-top: 3px;
-      font-size: 11px;
+      font-size: calc(11px * var(--fs));
       letter-spacing: 0.04em;
       color: var(--ink-faint);
     }
@@ -1734,7 +1758,7 @@
       background: transparent;
       color: var(--ink-muted);
       font-family: var(--font-sans);
-      font-size: 11px;
+      font-size: calc(11px * var(--fs));
       letter-spacing: 0.04em;
       cursor: pointer;
       transition: color 0.18s ease, border-color 0.18s ease;
@@ -1748,14 +1772,14 @@
 
     .acc-tip {
       padding-top: 10px;
-      font-size: 11px;
+      font-size: calc(11px * var(--fs));
       color: var(--ink-faint);
     }
 
     /* ══ 방명록 (GUESTBOOK · 축하의 한마디) ══ */
     .gb-lead {
       text-align: center;
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--fs));
       line-height: 1.9;
       letter-spacing: 0.02em;
       color: var(--ink-muted);
@@ -1782,7 +1806,7 @@
     .gb-label {
       display: block;
       font-family: var(--font-caps);
-      font-size: 8.5px;
+      font-size: calc(8.5px * var(--fs));
       letter-spacing: 0.24em;
       text-indent: 0.24em;
       text-transform: uppercase;
@@ -1801,7 +1825,7 @@
       background: var(--accent-soft);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 13px;
+      font-size: calc(13px * var(--fs));
       line-height: 1.6;
       letter-spacing: 0.01em;
       -webkit-appearance: none;
@@ -1815,7 +1839,7 @@
       padding: 14px;
       border-radius: 12px;
       font-family: var(--font-serif);
-      font-size: 14px;
+      font-size: calc(14px * var(--fs));
       line-height: 2;
     }
 
@@ -1853,7 +1877,7 @@
       background: transparent;
       color: var(--ink-muted);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: calc(12px * var(--fs));
       font-weight: 500;
       line-height: 1.35;
       letter-spacing: 0.01em;
@@ -1901,7 +1925,7 @@
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.05) 100%), var(--ink);
       color: var(--bg);
       font-family: var(--font-sans);
-      font-size: 13px;
+      font-size: calc(13px * var(--fs));
       font-weight: 600;
       letter-spacing: 0.08em;
       text-indent: 0.08em;
@@ -1930,7 +1954,7 @@
       margin: 10px 0 0;
       text-align: center;
       font-family: var(--font-sans);
-      font-size: 10.5px;
+      font-size: calc(10.5px * var(--fs));
       line-height: 1.65;
       letter-spacing: 0.01em;
       color: var(--ink-faint);
@@ -1947,7 +1971,7 @@
       justify-content: center;
       gap: 10px;
       font-family: var(--font-sans);
-      font-size: 10.5px;
+      font-size: calc(10.5px * var(--fs));
       letter-spacing: 0.14em;
       color: var(--ink-faint);
       margin: 0 0 14px;
@@ -2002,7 +2026,7 @@
     .gb-msg {
       margin: 4px 0 0;
       font-family: var(--font-serif);
-      font-size: 14px;
+      font-size: calc(14px * var(--fs));
       line-height: 2.05;
       letter-spacing: 0.01em;
       color: var(--ink);
@@ -2024,7 +2048,7 @@
     .gb-name {
       min-width: 0;
       font-family: var(--font-serif);
-      font-size: 12px;
+      font-size: calc(12px * var(--fs));
       font-weight: 600;
       letter-spacing: 0.04em;
       color: var(--gold);
@@ -2035,7 +2059,7 @@
     .gb-date {
       flex: none;
       font-family: var(--font-caps);
-      font-size: 8.5px;
+      font-size: calc(8.5px * var(--fs));
       letter-spacing: 0.14em;
       color: var(--ink-faint);
       white-space: nowrap;
@@ -2049,7 +2073,7 @@
       background: none;
       padding: 10px 10px;
       font-family: var(--font-caps);
-      font-size: 8.5px;
+      font-size: calc(8.5px * var(--fs));
       letter-spacing: 0.12em;
       color: var(--ink-faint);
       opacity: 0.75;
@@ -2087,7 +2111,7 @@
       background: var(--accent-soft);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: calc(12px * var(--fs));
       letter-spacing: 0.18em;
       -webkit-appearance: none;
       appearance: none;
@@ -2105,7 +2129,7 @@
       background: transparent;
       padding: 11px 15px;
       font-family: var(--font-sans);
-      font-size: 11px;
+      font-size: calc(11px * var(--fs));
       color: var(--ink);
       white-space: nowrap;
       cursor: pointer;
@@ -2126,7 +2150,7 @@
       flex-basis: 100%;
       margin: 2px 0 0;
       font-family: var(--font-sans);
-      font-size: 10.5px;
+      font-size: calc(10.5px * var(--fs));
       color: var(--accent);
     }
 
@@ -2140,7 +2164,7 @@
       padding: 30px 18px;
       text-align: center;
       font-family: var(--font-serif);
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--fs));
       line-height: 1.95;
       letter-spacing: 0.02em;
       color: var(--ink-faint);
@@ -2170,7 +2194,7 @@
       background: transparent;
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: calc(12px * var(--fs));
       font-weight: 500;
       letter-spacing: 0.08em;
       cursor: pointer;
@@ -2191,7 +2215,7 @@
     .fn-names {
       /* 영문 대문자 세리프 — 한글 글꼴 선택과 상관없이 포스터 서체 그대로 */
       font-family: var(--font-poster);
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--fs));
       font-weight: 400;
       letter-spacing: 0.3em;
       text-indent: 0.3em;
@@ -2204,7 +2228,7 @@
       margin-top: 11px;
       font-family: var(--font-poster);
       /* 좁은 폰에서도 영문 한 줄이 담기도록 화면 폭에 맞춰 살짝 줄어듭니다 */
-      font-size: clamp(8.8px, 2.4vw, 10.2px);
+      font-size: calc(clamp(8.8px, 2.4vw, 10.2px) * var(--fs));
       font-weight: 400;
       line-height: 2;
       letter-spacing: 0.14em;
@@ -2261,7 +2285,7 @@
       background: transparent;
       color: var(--ink-muted);
       font-family: var(--font-serif);
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--fs));
       font-weight: 400;
       line-height: 1.4;
       letter-spacing: 0.09em;
@@ -2372,6 +2396,59 @@
       -webkit-user-select: text;
     }
 
+    /* ══ 글자 크기 조절 필 — 가 / 가+ / 가++ ══
+       포스터 위에서도, 스크롤해 본문 위에서도 우측 상단에 조용히 머무른다.
+       사진·여백 크기는 그대로 두고 글자만 커진다(위쪽 html --fs 규칙 참고). */
+    .fs-pill {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top));
+      right: max(12px, calc((100vw - 440px) / 2 + 12px));
+      z-index: 70;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      background: rgba(26, 29, 24, 0.72);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+      touch-action: manipulation;
+    }
+
+    .fs-pill .fs-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      margin: 0;
+      border: none;
+      background: transparent;
+      color: rgba(250, 247, 240, 0.88);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0;
+      padding: 7px 8px;
+      min-width: 32px;
+      min-height: 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .fs-pill .fs-btn[data-fs="0"] { font-size: 12px; }
+    .fs-pill .fs-btn[data-fs="1"] { font-size: 13.5px; }
+    .fs-pill .fs-btn[data-fs="2"] { font-size: 15px; }
+    .fs-pill .fs-btn[aria-pressed="true"] { background: rgba(248, 244, 234, 0.94); color: #1C1917; font-weight: 700; }
+    .fs-pill .fs-btn:focus-visible { outline: 2px solid rgba(250, 247, 240, 0.9); outline-offset: 1px; }
+
+    /* 주인용 편집 화면(?edit=1)에서는 포스터 우측 상단의 '직접 꾸미기' 버튼과 겹치지 않게 아래로 비켜 둔다 */
+    body.edit-mode .fs-pill {
+      top: calc(50px + env(safe-area-inset-top));
+    }
+
   </style>
 
   <!-- ══ 익명 방문 통계 (화면에는 아무것도 보이지 않음) ══
@@ -2439,6 +2516,12 @@
   </script>
 </head>
 <body>
+  <!-- ══ 글자 크기 조절 필 — 가 / 가+ / 가++ (스크롤해도 우측 상단 고정) ══ -->
+  <div class="fs-pill" id="fsPill" role="group" aria-label="글자 크기 조절">
+    <button type="button" class="fs-btn" data-fs="0" aria-pressed="true" aria-label="보통 글자 크기 (100%)" title="보통 크기 (100%)">가</button>
+    <button type="button" class="fs-btn" data-fs="1" aria-pressed="false" aria-label="글자 크게 (115%)" title="크게 (115%)">가+</button>
+    <button type="button" class="fs-btn" data-fs="2" aria-pressed="false" aria-label="글자 아주 크게 (130%)" title="아주 크게 (130%)">가++</button>
+  </div>
   <div class="page-wrap">
     <!-- ══ 포스터 히어로 ══ -->
     <section class="poster">
@@ -2636,7 +2719,7 @@
       <div class="venue-box">
         <p class="venue-name">더컨벤션 영등포 2층 다이너스티홀</p>
         <p class="venue-addr" style="user-select:text;-webkit-user-select:text;">서울 영등포구 국회대로38길 2</p>
-        <p style="font-size:11px;color:var(--ink-faint);margin:0;">주소를 길게 눌러 복사할 수 있어요</p>
+        <p style="font-size:calc(11px * var(--fs));color:var(--ink-faint);margin:0;">주소를 길게 눌러 복사할 수 있어요</p>
       </div>
 
       <div class="map-actions">
@@ -3038,6 +3121,7 @@
     let lbPhotos = [];
     let lbIndex = 0;
     let lbPrevOverflow = "";
+    let lbBaseScale = 1; /* 글자 영역 핀치 줌으로 확대된 상태에서 사진을 열어도 스와이프가 되도록, 연 순간의 배율을 기준으로 삼는다 */
 
     function paintLightbox() {
       const img = document.getElementById("lbImage");
@@ -3055,6 +3139,7 @@
       paintLightbox();
       lbPrevOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
+      lbBaseScale = window.visualViewport ? window.visualViewport.scale : 1;
       const box = document.getElementById("lightbox");
       box.classList.add("open");
       box.setAttribute("aria-hidden", "false");
@@ -3077,7 +3162,7 @@
     (function wireLightbox() {
       const box = document.getElementById("lightbox");
       const isViewportZoomed = () =>
-        Boolean(window.visualViewport && window.visualViewport.scale > 1.05);
+        Boolean(window.visualViewport && window.visualViewport.scale > lbBaseScale + 0.05);
       document.getElementById("lbClose").addEventListener("click", closeLightbox);
       document.getElementById("lbPrev").addEventListener("click", (e) => {
         e.stopPropagation();
@@ -3134,16 +3219,24 @@
       }, { passive: true });
     })();
 
-    /* ══ 두 손가락 핀치 줌(확대) 완전 차단 ══
-       iOS Safari는 viewport의 user-scalable=no를 무시하는 경우가 있어서
-       gesture* 이벤트와 멀티터치 touchmove까지 함께 막는다.
+    /* ══ 영역별 두 손가락 핀치 줌 — 사진·라이트박스 위에서만 차단 ══
+       iOS Safari는 viewport만으로는 핀치 줌을 확실히 막기 어려워 gesture* 이벤트와
+       멀티터치 touchmove까지 함께 막는다. 이제는 이벤트가 사진/라이트박스 영역
+       (img, .poster, .poster-media, .gallery-grid, .gallery-item, .lightbox 및 그 내부)에서
+       일어날 때만 막고, 글자 영역(본문·제목·안내·계좌·방명록)에서는 핀치 줌을 그대로 허용한다.
        한 손가락 세로 스크롤과 라이트박스 좌우 스와이프는 그대로 동작한다. */
     (function blockPinchZoom() {
-      document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
-      document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
-      document.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
+      const PHOTO_SELECTOR = "img, .poster, .poster-media, .gallery-grid, .gallery-item, .lightbox";
+      function inPhotoArea(target) {
+        const el = target && target.nodeType === 1 ? target : target && target.parentElement;
+        return !!(el && el.closest && el.closest(PHOTO_SELECTOR));
+      }
+      const guardGesture = (e) => { if (inPhotoArea(e.target)) e.preventDefault(); };
+      document.addEventListener("gesturestart", guardGesture, { passive: false });
+      document.addEventListener("gesturechange", guardGesture, { passive: false });
+      document.addEventListener("gestureend", guardGesture, { passive: false });
       document.addEventListener("touchmove", (e) => {
-        if (e.touches && e.touches.length > 1) e.preventDefault();
+        if (e.touches && e.touches.length > 1 && inPhotoArea(e.target)) e.preventDefault();
       }, { passive: false });
     })();
 
@@ -3339,7 +3432,10 @@
       const editParam = params.get("edit");
       return editParam === "1" || editParam === "true" || location.hash === "#edit";
     })();
-    if (EDIT_MODE) editToggleBtn.classList.add("editable");
+    if (EDIT_MODE) {
+      editToggleBtn.classList.add("editable");
+      document.body.classList.add("edit-mode");
+    }
 
     function setEditPanel(open) {
       editPanelEl.classList.toggle("open", open);
@@ -3920,6 +4016,34 @@
           }
         }
         fallbackCopy();
+      });
+    })();
+
+    /* ══ 글자 크기 조절 — 가 / 가+ / 가++ (이 기기에 선택 저장) ══ */
+    (function fontSizeInit() {
+      const KEY = "inv_font_scale";
+      const LEVELS = ["0", "1", "2"];
+      const PICK = ["보통 글자 크기", "큰 글자 (115%)", "아주 큰 글자 (130%)"];
+      const buttons = Array.prototype.slice.call(document.querySelectorAll(".fs-pill .fs-btn"));
+      function apply(fs) {
+        const level = LEVELS.indexOf(fs) !== -1 ? fs : "0";
+        if (level === "0") document.documentElement.removeAttribute("data-fs");
+        else document.documentElement.setAttribute("data-fs", level);
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-fs") === level ? "true" : "false");
+        });
+        return level;
+      }
+      let saved = "0";
+      try { saved = localStorage.getItem(KEY) || "0"; } catch (err) { saved = "0"; }
+      apply(saved);
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          const fs = b.getAttribute("data-fs");
+          try { localStorage.setItem(KEY, fs); } catch (err) { /* 저장이 막혀도 이번 화면에는 적용 */ }
+          apply(fs);
+          showToast(PICK[Number(fs)] + "로 바꿨어요");
+        });
       });
     })();
 
